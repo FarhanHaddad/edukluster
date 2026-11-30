@@ -115,6 +115,10 @@ docs/CONVENTIONS.md
 docs/DECISIONS.md
 docs/DESIGN.md
 docs/PRD_Kmeans.md
+docs/RULES_REKOMENDASI.md
+docs/RUMUS_REKOMENDASI.md
+docs/Rules_Rekomendasi_Final.txt
+docs/Rumus_Rekomendasi.txt
 docs/allMD.txt
 docs/test.txt
 package-lock.json
@@ -122,6 +126,7 @@ package.json
 server/.env.example
 server/.gitignore
 server/DB/edukluster_widuri.sql
+server/Rekomendasi/Rekomendasi.json
 server/http/ALLREST.txt
 server/http/admin.rest
 server/http/auth.rest
