@@ -1,0 +1,113 @@
+===============================================================
+RULES FINAL v3 — PROFILING & REKOMENDASI JURUSAN (TERKUNCI)
+EduCluster SMA Widuri — Sprint 6 | ORACLE_PROF = workbook terkunci
+Menggantikan v2: +C5 v2, +R-PROF-8..12, +oracle penuh, +log insiden.
+===============================================================
+A. INPUT & ANCHOR
+A1. MASTER_SISWA baris 2-106: A No, B Nama, C NIS, D Cluster final
+    (C1-C10 iterasi 8), E-V 18 mapel mentah 0-100, W/X eks teks/kode,
+    Y/Z prestasi, AA/AB kemampuan, AC/AD organisasi, AE/AF kursus,
+    AG/AH jurusan1 nama/kode, AI/AJ jurusan2 nama/kode.
+A2. KAMUS: matriks relevansi A2:A26 x B2:L26 (25 kategori x 11 bidang,
+    skor kelipatan 10); kamus jurusan N2:Q25 (24 baris urut list:
+    nama, kode bidang, Mapel A, Mapel B); bidang->mapel selaras
+    S2:T12 (1 Fisika,2 Informatika,3 Ekonomi,4 Sosial,5 B.Indo,
+    6 S.Rupa,7 Biologi,8 PJOK,9 Kimia,10 Fisika,11 Sosial).
+A3. RATA2_MAPEL B2:S11 = ROUND(AVERAGEIFS(...);4) (mean 4 desimal).
+A4. Kode bidang: 0 Tidak Ada/Tidak Memilih, 1 Teknik, 2 Komputer,
+    3 Ekonomi, 4 Sosial, 5 Bahasa, 6 Seni, 7 Kesehatan, 8 Olahraga,
+    9 Sains Terapan, 10 Arsitektur, 11 PGSD.
+A5. R-PROF-5: ejaan mapel di KAMUS P/Q/T WAJIB identik header
+    RATA2 (B.Indo, B.Ing, S.Rupa). Pelanggaran = #N/A senyap.
+B. URUTAN PROSES (R-PROF-6): B1 RATA2 -> B2 modus bidang j1/j2
+    (Kondisi 1) -> B3 modus nama jurusan j1/j2 (Kondisi 2, lalu
+    Kondisi 3) -> B4 mapel+nilai (kamus; ganda=mean tertinggi) ->
+    B5 modus 5 fitur non-akademik (C5 v2) -> B6 skor relevansi ->
+    B7 bobot -> B8 output.
+C. MODUS & TIE-BREAK
+C1. Modus = frekuensi terbanyak dalam cluster.
+C2. KONDISI 1 (bidang seri): mean mapel selaras tertinggi menang;
+    mean seri -> frekuensi gabungan bidang (j1+j2) -> kode terkecil.
+C3. KONDISI 2 (nama jurusan seri dalam bidang): gabungan j1+j2
+    tertinggi; seri -> urutan baris kamus jurusan (list order).
+C4. KONDISI 3: lihat R-PROF-8 + R-PROF-9.
+C5 v2. Tie-break modus FITUR non-akademik: frekuensi tertinggi ->
+    RELEVANSI GABUNGAN (skor matriks thd bidang terpilih 1 + bidang
+    terpilih 2) tertinggi -> kode terkecil. Kode 0 sah sebagai
+    kandidat tetapi relevansinya selalu 0 (kalah dari kategori
+    relevan bila seri). Menggantikan C5 v1 (freq -> kode terkecil).
+C6. Kode 0 modus fitur = sah (prestasi semua Tidak Ada -> Tidak Ada).
+    Modus BIDANG = 0 -> KONSELING MANUAL, bobot tidak dihitung.
+C7. Kolom audit kandidat seri otomatis (R-PROF-7): bidang terurut
+    mean desc -> kode asc; jurusan terurut gabungan desc -> list asc.
+D. R-PROF-8 (FALLBACK KONDISI 3, 3 langkah) + R-PROF-9
+D1. Alternatif == prioritas -> modus KEDUA POSITIF jurusan 2 dalam
+    bidang terpilih 2 (mask R-PROF-9: kode bidang cocok, nama <>
+    terpilih, frek>0; urut frek desc -> gabungan desc -> list asc).
+D2. Tiada modus kedua positif -> modus jurusan 2 pada bidang dengan
+    frekuensi bidang kedua tertinggi; seri bidang -> mean mapel
+    selaras desc -> gabungan (AH+AJ) desc -> kode terkecil.
+D3. Tetap nihil -> flag KONSELING MANUAL (STOP & LAPOR).
+D4. Disiplin kolom M (fallback): hanya berisi keluaran D2 atau
+    "KONSELING MANUAL"; DILARANG teks bebas (insiden Desain grafis).
+    Implementasi Excel: M39 otomatis (LET/FILTER/SORTBY), L39 =
+    IF(K<>pri;K;IF(altDalamBidang>0;modusKedua;IF(M<>"";M;"KONSELING
+    MANUAL"))). Tidak ada circular reference.
+E. PEMBOBOTAN
+E1. Prioritas fokus bidang terpilih 1; alternatif bidang terpilih 2.
+E2. Akademik = mean mapel 4 desimal (R-PROF-2); modus TIDAK dipakai
+    untuk akademik. Jurusan ber-mapel ganda -> mean tertinggi per
+    cluster (R-PROF-3), audit menampilkan kedua kandidat.
+E3. Non-akademik = (Eks+Pres+Kem+Org+Kurs)/5 dari skor matriks
+    (baris = kode modus + offset 0/+4/+9/+17/+21; kolom = kode
+    bidang); hasil integer kelipatan 2.
+E4. Minat = 100 konstan.
+E5. Bobot = ROUND(0.6*Akademik + 0.2*NonAkademik + 0.2*Minat; 0)
+    HALF_UP. Urutan prioritas/alternatif ditentukan SUMBER MINAT
+    (j1 vs j2 + rantai kondisi), BUKAN besar bobot (R-PROF-11):
+    wajar bila bobot alternatif > prioritas (C1 69 > 64).
+E6. R-PROF-12: kolom Bidang di HITUNG_BOBOT diturunkan dari NAMA
+    JURUSAN final via kamus (INDEX O MATCH N), BUKAN dari kolom K
+    Tabel 1/2 — menyelamatkan kasus fallback (C8: Farmasi -> 7).
+F. KASUS TEPI: singleton normal (C2); unknown kategori/jurusan ->
+    Excel #N/A / aplikasi STOP & LAPOR (R-PROF-1); presisi tanpa
+    pembulatan tengah; locale Excel: array {0;1;...} titik-koma;
+    segitiga kuning "refers to empty cells" = kosmetik.
+G. GRANULARITAS: per cluster (10 baris); siswa mewarisi jurusan+
+    bobot cluster (recommendation 105 baris) sesuai FR-F02.
+H. REGISTER RULING: R-PROF-1 scope kamus v1; 2 akademik=mean;
+    3 ganda=mean tertinggi; 4 (digantikan C5 v2); 5 harmonisasi
+    ejaan; 6 urutan proses; 7 kandidat otomatis; 8 fallback Kondisi 3
+    + disiplin M; 9 mask modus kedua; 10 higiene rumus fitur (domain
+    kode per kategori, guard SUM=0 -> "", IFERROR "CEK KAMUS",
+    referensi bidang row-relative via INDEX/MATCH); 11 bobot bukan
+    ranking; 12 bidang dari nama jurusan.
+I. ORACLE_PROF TERKUNCI (audit Mentor 100%):
+   OUTPUT_FINAL (pri/bobot/alt/bobot):
+   C1 Teknik Industri 64 | Manajemen 69
+   C2 Kedokteran 78 | Teknik Informatika 79
+   C3 Teknik Informatika 75 | Sistem Informasi 75
+   C4 Hukum 70 | Psikologi 69
+   C5 Ilmu Keolahragaan 74 | Pendidikan Jasmani 74
+   C6 Ilmu Komunikasi 72 | Psikologi 72
+   C7 DKV 66 | Hukum 64
+   C8 DKV 71 | Farmasi 73
+   C9 Akuntansi 69 | Manajemen 69
+   C10 Manajemen 71 | Teknik Industri 67
+   Antara lain: bidang terpilih j1 = 1,7,2,4,8,4,6,6,3,3; j2 =
+   3,2,2,4,8,4,4,6,3,1; modus non-akad v2 = C1(1,0,6,2,0)
+   C2(3,0,6,3,1) C3(1,0,4,0,0) C4(4,0,3,0,0) C5(1,0,1,2,0)
+   C6(2,0,5,3,1) C7(1,0,4,2,0) C8(4,0,3,0,1) C9(1,0,4,0,0)
+   C10(2,0,6,3,0).
+J. LOG INSIDEN: Desain grafis (teks bebas ditolak -> Farmasi);
+    #N/A ejaan (R-PROF-5); separator array locale; segitiga kuning
+    kosmetik; bug $K$3/$K$15 absolut (seluruh baris membaca bidang
+    C1) -> fixed via INDEX/MATCH row-relative; C5 v1->v2 (relevansi
+    gabungan mengubah C4 eks 2->4, C7 kem 1->4, C7 org 0->2 dan
+    bobot C4 66/66->70/69, C7 63/60->66/64).
+K. APPENDIX K-MEANS (input profiling): distribusi final
+    [10,1,14,3,14,28,5,13,9,8], moves [105,15,5,4,2,2,1,1,0],
+    convergedAt 8; engine Mode D (R-KM-36 v3); seed baris
+    [8,17,21,28,36,48,58,69,88,99]; bridge = instrumen wajib tiap
+    periode baru.
+===============================================================
