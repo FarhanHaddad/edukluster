@@ -6,6 +6,7 @@ const adminRoutes = require('./admin.routes');
 const siswaRoutes = require('./siswa.routes');
 const preprocessingRoutes = require('./preprocessing.routes');
 const kmeansRoutes = require('./kmeans.routes');
+const profilingRoutes = require('./profiling.routes');
 
 const router = Router();
 
@@ -21,5 +22,6 @@ router.use('/admins', adminRoutes);
 router.use('/siswa', siswaRoutes);
 router.use('/preprocessing', preprocessingRoutes);
 router.use('/kmeans', kmeansRoutes);
+router.use('/profiling', profilingRoutes);
 
 module.exports = router;

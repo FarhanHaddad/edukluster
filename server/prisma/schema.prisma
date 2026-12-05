@@ -271,6 +271,7 @@ model kmeans_run {
   kmeans_iteration     kmeans_iteration[]
   preprocessing_run    preprocessing_run  @relation(fields: [preprocessing_run_id], references: [id], onUpdate: NoAction, map: "kmeans_run_ibfk_1")
   admins               Admin              @relation(fields: [admin_id], references: [id], onUpdate: NoAction, map: "kmeans_run_ibfk_2")
+  profiling_run        profiling_run?
   recommendation       recommendation[]
 
   @@index([admin_id], map: "admin_id")
@@ -439,8 +440,9 @@ model siswa_periode {
   recommendation     recommendation[]
   reduced_data       reduced_data[]
   siswa              siswa                @relation(fields: [siswa_id], references: [id], onUpdate: NoAction, map: "siswa_periode_ibfk_1")
-  periode            Periode              @relation(fields: [periode_id], references: [id], onUpdate: NoAction, map: "siswa_periode_ibfk_2")
-  transformed_data   transformed_data[]
+  periode                  Periode                    @relation(fields: [periode_id], references: [id], onUpdate: NoAction, map: "siswa_periode_ibfk_2")
+  profiling_recommendation profiling_recommendation[]
+  transformed_data         transformed_data[]
 
   @@unique([siswa_id, periode_id], map: "siswa_periode_index_1")
   @@index([periode_id], map: "periode_id")
@@ -482,4 +484,83 @@ model transformed_data {
 
   @@index([preprocessing_run_id], map: "preprocessing_run_id")
   @@index([siswa_periode_id], map: "siswa_periode_id")
+}
+
+// ===== 3 TABEL ISOLASI PROFILING (BE-PROF-2) =====
+// Sengaja diisolasi (profiling_run, profiling_cluster_profile, profiling_recommendation)
+// agar NOL modifikasi terhadap tabel existing (termasuk stub legacy cluster_profile & recommendation).
+
+model profiling_run {
+  id                        BigInt                      @id @default(autoincrement())
+  kmeans_run_id             BigInt                      @unique(map: "profiling_run_kmeans_run_id_key")
+  status                    String                      @db.VarChar(20)
+  started_at                DateTime?                   @db.DateTime(0)
+  completed_at              DateTime?                   @db.DateTime(0)
+  created_at                DateTime?                   @db.Timestamp(0)
+  updated_at                DateTime?                   @db.Timestamp(0)
+  kmeans_run                kmeans_run                  @relation(fields: [kmeans_run_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "profiling_run_ibfk_1")
+  profiling_cluster_profile profiling_cluster_profile[]
+  profiling_recommendation  profiling_recommendation[]
+
+  @@map("profiling_run")
+}
+
+model profiling_cluster_profile {
+  id                          BigInt        @id @default(autoincrement())
+  profiling_run_id            BigInt
+  cluster_code                String        @db.VarChar(5)
+  bidang_1_kode               Int
+  bidang_1_nama               String        @db.VarChar(50)
+  bidang_2_kode               Int
+  bidang_2_nama               String        @db.VarChar(50)
+  jurusan_prioritas           String        @db.VarChar(150)
+  jurusan_alternatif          String        @db.VarChar(150)
+  bidang_prioritas_kode       Int
+  bidang_alternatif_kode      Int
+  mapel_prioritas_nama        String        @db.VarChar(50)
+  mapel_prioritas_value       Decimal       @db.Decimal(8, 4)
+  mapel_alternatif_nama       String        @db.VarChar(50)
+  mapel_alternatif_value      Decimal       @db.Decimal(8, 4)
+  modus_ekstrakurikuler_kode  Int
+  modus_ekstrakurikuler_label String        @db.VarChar(100)
+  modus_prestasi_kode         Int
+  modus_prestasi_label        String        @db.VarChar(100)
+  modus_kemampuan_kode        Int
+  modus_kemampuan_label       String        @db.VarChar(100)
+  modus_organisasi_kode       Int
+  modus_organisasi_label      String        @db.VarChar(100)
+  modus_kursus_kode           Int
+  modus_kursus_label          String        @db.VarChar(100)
+  skor_relevansi              Json
+  non_akademik_prioritas      Int
+  non_akademik_alternatif     Int
+  bobot_prioritas             Int
+  bobot_alternatif            Int
+  audit                       Json
+  created_at                  DateTime?     @db.Timestamp(0)
+  updated_at                  DateTime?     @db.Timestamp(0)
+  profiling_run               profiling_run @relation(fields: [profiling_run_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "profiling_cluster_profile_ibfk_1")
+
+  @@unique([profiling_run_id, cluster_code], map: "profiling_cluster_profile_run_cluster_key")
+  @@index([profiling_run_id], map: "profiling_cluster_profile_run_id_idx")
+  @@map("profiling_cluster_profile")
+}
+
+model profiling_recommendation {
+  id                 BigInt        @id @default(autoincrement())
+  profiling_run_id   BigInt
+  siswa_periode_id   BigInt
+  cluster_code       String        @db.VarChar(5)
+  jurusan_prioritas  String        @db.VarChar(150)
+  bobot_prioritas    Int
+  jurusan_alternatif String        @db.VarChar(150)
+  bobot_alternatif   Int
+  created_at         DateTime?     @db.Timestamp(0)
+  profiling_run      profiling_run @relation(fields: [profiling_run_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "profiling_recommendation_ibfk_1")
+  siswa_periode      siswa_periode @relation(fields: [siswa_periode_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "profiling_recommendation_ibfk_2")
+
+  @@unique([profiling_run_id, siswa_periode_id], map: "profiling_recommendation_run_siswa_key")
+  @@index([profiling_run_id], map: "profiling_recommendation_run_id_idx")
+  @@index([siswa_periode_id], map: "profiling_recommendation_siswa_periode_id_idx")
+  @@map("profiling_recommendation")
 }

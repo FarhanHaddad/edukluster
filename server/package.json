@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "qa:profiling:reset": "node qa/profiling/reset_profiling.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

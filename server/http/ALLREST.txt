@@ -731,3 +731,54 @@ Authorization: Bearer {{token}}
 ### 5. Pipeline-status pasca run — bukti lockedByKmeans TRUE (derivasi R-KM-31, tanpa kolom baru)
 GET {{baseUrl}}/preprocessing/pipeline-status?periodeId=1
 Authorization: Bearer {{token}}
+
+// <========================== profiling.rest =================================>
+ @baseUrl = http://localhost:5000/api
+
+### 0. Login (Wajib 200 + token) — chaining utk semua request di bawah.
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "username": "satnaing", "password": "widuri2026" }
+
+### 1. POST /profiling/runs — eksekusi profiling pertama (Wajib 201; match ORACLE_PROF 10 cluster + 105 siswa)
+# Guard 422 (bila kmeans_run COMPLETED belum ada pada periode):
+#   "K-Means belum selesai dijalankan pada periode ini. Jalankan K-Means terlebih dahulu sebelum memulai profiling."
+# Guard 422 R-PROF-14 (bila ada cluster KONSELING_MANUAL):
+#   422 + data.konselingManual[] + rollback penuh (0 baris tersimpan).
+@token = {{login.response.body.data.token}}
+POST {{baseUrl}}/profiling/runs?periodeId=1
+Authorization: Bearer {{token}}
+
+### 2. POST /profiling/runs KEDUA — kasus 409 (Wajib 409 Bahasa Indonesia)
+# Lock DERIVED (R-PROF-13): sudah ada profiling_run COMPLETED utk kmeans_run periode ini ->
+#   409 "Profiling sudah pernah dijalankan dan selesai pada periode ini. Reset terlebih dahulu (R-PROF-13) untuk menjalankan ulang."
+# Untuk re-trigger pasca perbaikan bug tanpa mengulang K-Means: jalankan `npm run qa:profiling:reset` (dari folder server).
+POST {{baseUrl}}/profiling/runs?periodeId=1
+Authorization: Bearer {{token}}
+
+### 3. GET /profiling/runs/latest — read-model lengkap (Wajib 200; summary + 10 profil audit + 105 recommendations)
+# Shape data: {
+#   runId, kmeansRunId, status, startedAt, completedAt,
+#   summary: { totalClusters, totalStudents, fallbackCount },
+#   profiles[10]: [{
+#     cluster, bidangPrioritas: { kode, nama }, bidangAlternatif: { kode, nama },
+#     rekomendasiPrioritas: { jurusan, bidangKode, mapel: { nama, value }, skorFitur, nonAkademik, minat, bobot },
+#     rekomendasiAlternatif: { jurusan, bidangKode, mapel: { nama, value }, skorFitur, nonAkademik, minat, bobot },
+#     modusNonAkademik: { ekstrakurikuler, prestasi, kemampuan, organisasi, kursus },
+#     audit: { tieFlags, fallback_flag, fallbackLangkah, tabel1, tabel2, tabel3, tabel4, tabel5, hitungBobot }
+#   }],
+#   recommendations[105]: [{
+#     siswaId, siswaPeriodeId, nis, nama, kelas, cluster,
+#     jurusanPrioritas, bobotPrioritas, jurusanAlternatif, bobotAlternatif
+#   }]
+# }
+# Boundary JSON: mapel.value & mean kandidat = string HALF_UP 4 desimal; bobot, nonAkademik, skorFitur = integer.
+# SYNC RULE (docs/CONVENTIONS.md): perubahan shape di atas WAJIB didokumentasikan ulang di blok ini pada commit yang sama.
+GET {{baseUrl}}/profiling/runs/latest?periodeId=1
+Authorization: Bearer {{token}}
+
+### 4. GET /profiling/runs/latest?siswaId=1 — filter rekomendasi per siswa (Wajib 200; recommendations[1])
+GET {{baseUrl}}/profiling/runs/latest?periodeId=1&siswaId=1
+Authorization: Bearer {{token}}
