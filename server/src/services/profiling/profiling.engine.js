@@ -41,7 +41,7 @@ function rata2Mapel(siswaList) {
       for (const m of members) {
         const raw = m.mapel[mapelName];
         if (typeof raw !== 'number' || !Number.isFinite(raw)) {
-          throw new RangeError(`rata2Mapel: ${cluster} siswa NIS=${m.nis ?? '?} mapel ${mapelName} bukan angka`);
+          throw new RangeError(`rata2Mapel: ${cluster} siswa NIS=${m.nis ?? '?'} mapel ${mapelName} bukan angka`);
         }
         sum += raw;
       }
@@ -340,7 +340,9 @@ function runProfiling(siswaList) {
     }
 
     const prioritas = hitungRekomendasi(t3.nama, t1.kode, t5, rata2[cluster]);
-    const alternatif = hitungRekomendasi(finalAlternatif, t2.kode, t5, rata2[cluster]);
+    // R-PROF-12: bidang rekomendasi diturunkan dari nama jurusan final via kamus (menyelamatkan fallback D2, mis. C8 Farmasi -> 7).
+    const altBidangKode = DICT.getJurusan(finalAlternatif).bidang;
+    const alternatif = hitungRekomendasi(finalAlternatif, altBidangKode, t5, rata2[cluster]);
 
     output.push({
       cluster,
