@@ -126,6 +126,7 @@ package.json
 server/.env.example
 server/.gitignore
 server/DB/edukluster_widuri.sql
+server/Rekomendasi/Dataset_Siswa.csv
 server/Rekomendasi/Rekomendasi.json
 server/http/ALLREST.txt
 server/http/admin.rest
@@ -134,6 +135,7 @@ server/http/dashboard.rest
 server/http/kmeans.rest
 server/http/periode.rest
 server/http/preprocessing.rest
+server/http/profiling.rest
 server/http/siswa.rest
 server/package.json
 server/prisma.config.ts
@@ -142,12 +144,16 @@ server/prisma/migrations/20261002071019_add_admin_status/migration.sql
 server/prisma/migrations/20261007153912_remove_admin_email/migration.sql
 server/prisma/migrations/20261015134835_add_preprocessing_config/migration.sql
 server/prisma/migrations/20261028000000_add_kmeans_dbi_score/migration.sql
+server/prisma/migrations/20261130000000_add_profiling_isolated_tables/migration.sql
 server/prisma/migrations/migration_lock.toml
 server/prisma/schema-prisma.txt
 server/prisma/schema.prisma
 server/prisma/seed.js
+server/qa/profiling/reset_profiling.js
+server/qa/profiling/reset_profiling.sql
 server/src/config/env.js
 server/src/constants/kamus-bidang.js
+server/src/constants/profiling-dictionary.js
 server/src/controllers/admin.controller.js
 server/src/controllers/auth.controller.js
 server/src/controllers/dashboard.controller.js
@@ -155,6 +161,7 @@ server/src/controllers/excelImport.controller.js
 server/src/controllers/kmeans.controller.js
 server/src/controllers/periode.controller.js
 server/src/controllers/preprocessing.controller.js
+server/src/controllers/profiling.controller.js
 server/src/controllers/siswa.controller.js
 server/src/index.js
 server/src/lib/prisma.js
@@ -168,6 +175,7 @@ server/src/routes/index.js
 server/src/routes/kmeans.routes.js
 server/src/routes/periode.routes.js
 server/src/routes/preprocessing.routes.js
+server/src/routes/profiling.routes.js
 server/src/routes/siswa.routes.js
 server/src/services/admin.service.js
 server/src/services/auth.service.js
@@ -183,6 +191,10 @@ server/src/services/kmeans/kmeans.seed.js
 server/src/services/kmeans/kmeans.service.js
 server/src/services/periode.service.js
 server/src/services/preprocessing.service.js
+server/src/services/profiling/profiling.engine.js
+server/src/services/profiling/profiling.engine.test.js
+server/src/services/profiling/profiling.service.js
+server/src/services/profiling/profiling.util.js
 server/src/services/siswa.service.js
 server/src/utils/ApiError.js
 server/src/utils/excelConstants.js
@@ -192,6 +204,7 @@ server/src/validations/auth.validation.js
 server/src/validations/kmeans.validation.js
 server/src/validations/periode.validation.js
 server/src/validations/preprocessing.validation.js
+server/src/validations/profiling.validation.js
 server/src/validations/siswa.validation.js
 shared/package.json
 
