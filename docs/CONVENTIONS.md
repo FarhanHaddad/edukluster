@@ -64,3 +64,14 @@ Aturan:
 ## Security
 - .env TIDAK PERNAH di-commit (repo public); yang di-commit hanya .env.example.
 - Semua input divalidasi Zod; password bcrypt; JWT expired 1 jam.
+
+## Verifikasi UI (R-FE-1)
+
+- Agent FE: verifikasi HANYA `npm run build` + test unit relevan. DILARANG
+  browser-verifier, screenshot, dan click-through dev-server kecuali tiket
+  memuat seksi `[UI-VERIFY]`.
+- Verifikasi visual/fungsional UI = tes manual Owner; checklist oracle ada di
+  lampiran entri R-FE-1 pada `docs/DECISIONS.md`.
+- Setiap tiket FE wajib memuat klausul R-FE-1; agent FE wajib commit+push WIP
+  per set komponen selesai (proteksi kuota/sesi).
+- Lihat: DECISIONS.md → "D-0XX — R-FE-1".
