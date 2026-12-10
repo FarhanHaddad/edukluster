@@ -5,7 +5,7 @@ import {
   Users,
   SlidersHorizontal,
   CircleDot,
-  Brain,
+  TrendingUp,
   FileText,
   History,
   UserCog,
@@ -40,7 +40,7 @@ const MENU_GROUPS = [
   {
     label: 'Output',
     items: [
-      { to: '/profiling', label: 'Profiling & Rekomendasi', icon: Brain },
+      { to: '/profiling', label: 'Profiling & Rekomendasi', icon: TrendingUp },
       { to: '/laporan', label: 'Laporan', icon: FileText },
       { to: '/riwayat', label: 'Riwayat', icon: History },
     ],
