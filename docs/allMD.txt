@@ -1,4 +1,5 @@
 ## Struktur File (latest) git ls-tree --name-only -r HEAD
+git ls-tree --name-only -r HEAD
 .gitignore
 LICENSE
 README.md
@@ -7,6 +8,7 @@ client/index.html
 client/package.json
 client/src/App.jsx
 client/src/api/kmeans.js
+client/src/api/profiling.js
 client/src/assets/widuri.png
 client/src/components/RequireAuth.jsx
 client/src/components/domain/ActivatePeriodeDialog.jsx
@@ -80,6 +82,7 @@ client/src/hooks/useDeleteAdmin.js
 client/src/hooks/useKMeans.js
 client/src/hooks/usePeriodes.js
 client/src/hooks/usePreprocessing.js
+client/src/hooks/useProfiling.js
 client/src/hooks/useSiswa.js
 client/src/hooks/useTheme.js
 client/src/hooks/useToggleAdminStatus.js
@@ -106,6 +109,15 @@ client/src/pages/KMeans/components/charts/ScatterBubble.jsx
 client/src/pages/LoginPage.jsx
 client/src/pages/PeriodePage.jsx
 client/src/pages/PreprocessingPage.jsx
+client/src/pages/Profiling/ProfilingPage.jsx
+client/src/pages/Profiling/components/BobotBreakdown.jsx
+client/src/pages/Profiling/components/ClusterPicker.jsx
+client/src/pages/Profiling/components/ClusterProfileCard.jsx
+client/src/pages/Profiling/components/ProfilingEmptyState.jsx
+client/src/pages/Profiling/components/ProfilingTabs.jsx
+client/src/pages/Profiling/components/RecommendationTable.jsx
+client/src/pages/Profiling/components/StatCards.jsx
+client/src/pages/Profiling/profilingUtils.js
 client/src/pages/SiswaEditPage.jsx
 client/src/pages/SiswaPage.jsx
 client/src/pages/dashboard/DashboardStatCard.jsx
