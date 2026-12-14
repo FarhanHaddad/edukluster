@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 30, 2026 at 01:06 PM
+-- Generation Time: Dec 14, 2026 at 03:13 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -2487,6 +2487,216 @@ INSERT INTO `preprocessing_run` (`id`, `periode_id`, `admin_id`, `imputation_met
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `profiling_cluster_profile`
+--
+
+CREATE TABLE `profiling_cluster_profile` (
+  `id` bigint NOT NULL,
+  `profiling_run_id` bigint NOT NULL,
+  `cluster_code` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bidang_1_kode` int NOT NULL,
+  `bidang_1_nama` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bidang_2_kode` int NOT NULL,
+  `bidang_2_nama` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `jurusan_prioritas` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `jurusan_alternatif` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bidang_prioritas_kode` int NOT NULL,
+  `bidang_alternatif_kode` int NOT NULL,
+  `mapel_prioritas_nama` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mapel_prioritas_value` decimal(8,4) NOT NULL,
+  `mapel_alternatif_nama` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mapel_alternatif_value` decimal(8,4) NOT NULL,
+  `modus_ekstrakurikuler_kode` int NOT NULL,
+  `modus_ekstrakurikuler_label` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `modus_prestasi_kode` int NOT NULL,
+  `modus_prestasi_label` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `modus_kemampuan_kode` int NOT NULL,
+  `modus_kemampuan_label` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `modus_organisasi_kode` int NOT NULL,
+  `modus_organisasi_label` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `modus_kursus_kode` int NOT NULL,
+  `modus_kursus_label` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `skor_relevansi` json NOT NULL,
+  `non_akademik_prioritas` int NOT NULL,
+  `non_akademik_alternatif` int NOT NULL,
+  `bobot_prioritas` int NOT NULL,
+  `bobot_alternatif` int NOT NULL,
+  `audit` json NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `profiling_cluster_profile`
+--
+
+INSERT INTO `profiling_cluster_profile` (`id`, `profiling_run_id`, `cluster_code`, `bidang_1_kode`, `bidang_1_nama`, `bidang_2_kode`, `bidang_2_nama`, `jurusan_prioritas`, `jurusan_alternatif`, `bidang_prioritas_kode`, `bidang_alternatif_kode`, `mapel_prioritas_nama`, `mapel_prioritas_value`, `mapel_alternatif_nama`, `mapel_alternatif_value`, `modus_ekstrakurikuler_kode`, `modus_ekstrakurikuler_label`, `modus_prestasi_kode`, `modus_prestasi_label`, `modus_kemampuan_kode`, `modus_kemampuan_label`, `modus_organisasi_kode`, `modus_organisasi_label`, `modus_kursus_kode`, `modus_kursus_label`, `skor_relevansi`, `non_akademik_prioritas`, `non_akademik_alternatif`, `bobot_prioritas`, `bobot_alternatif`, `audit`, `created_at`, `updated_at`) VALUES
+(41, 5, 'C1', 1, 'Teknik', 3, 'Ekonomi', 'Teknik Industri', 'Manajemen', 1, 3, 'Fisika', 66.4747, 'Ekonomi', 82.2252, 1, 'EKS 1: Olahraga', 0, 'Tidak Ada', 6, 'KEMAMPUAN 6: Sains & Teknik', 2, 'ORG 2: Sosial', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 0}}', 20, 0, 64, 69, '{\"tabel1\": {\"tie\": false, \"freq\": 4, \"kode\": 1, \"mean\": [], \"nama\": \"Teknik\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [1]}, \"tabel2\": {\"tie\": true, \"freq\": 3, \"kode\": 3, \"mean\": [\"82.2252\", \"75.9145\"], \"nama\": \"Ekonomi\", \"runner\": 2, \"kandidat\": [3, 4], \"modeCodes\": [3, 4]}, \"tabel3\": {\"tie\": false, \"freq\": 4, \"nama\": \"Teknik Industri\", \"runner\": 0, \"gabungan\": [4], \"kandidat\": [\"Teknik Industri\"]}, \"tabel4\": {\"tie\": false, \"freq\": 2, \"nama\": \"Manajemen\", \"runner\": 1, \"gabungan\": [4], \"kandidat\": [\"Manajemen\"], \"kondisi3\": null, \"setelahKondisi3\": \"Manajemen\"}, \"tabel5\": {\"kursus\": {\"freq\": 10, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 8, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 4, \"kode\": 6, \"nama\": \"KEMAMPUAN 6: Sains & Teknik\", \"skor\": [100], \"kandidat\": [6]}, \"organisasi\": {\"freq\": 6, \"kode\": 2, \"nama\": \"ORG 2: Sosial\", \"skor\": [0], \"kandidat\": [2]}, \"ekstrakurikuler\": {\"freq\": 10, \"kode\": 1, \"nama\": \"EKS 1: Olahraga\", \"skor\": [0], \"kandidat\": [1]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": true, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Fisika\", \"value\": \"66.4747\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Ekonomi\", \"value\": \"82.2252\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(42, 5, 'C10', 3, 'Ekonomi', 1, 'Teknik', 'Manajemen', 'Teknik Industri', 3, 1, 'Ekonomi', 79.1565, 'Fisika', 71.6867, 2, 'EKS 2: Seni', 0, 'Tidak Ada', 6, 'KEMAMPUAN 6: Sains & Teknik', 3, 'ORG 3: Kepemimpinan (OSIS)', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 80, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 0}}', 16, 20, 71, 67, '{\"tabel1\": {\"tie\": false, \"freq\": 3, \"kode\": 3, \"mean\": [], \"nama\": \"Ekonomi\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [3]}, \"tabel2\": {\"tie\": false, \"freq\": 4, \"kode\": 1, \"mean\": [], \"nama\": \"Teknik\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [1]}, \"tabel3\": {\"tie\": false, \"freq\": 3, \"nama\": \"Manajemen\", \"runner\": 0, \"gabungan\": [3], \"kandidat\": [\"Manajemen\"]}, \"tabel4\": {\"tie\": false, \"freq\": 3, \"nama\": \"Teknik Industri\", \"runner\": 1, \"gabungan\": [4], \"kandidat\": [\"Teknik Industri\"], \"kondisi3\": null, \"setelahKondisi3\": \"Teknik Industri\"}, \"tabel5\": {\"kursus\": {\"freq\": 6, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 8, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 3, \"kode\": 6, \"nama\": \"KEMAMPUAN 6: Sains & Teknik\", \"skor\": [100], \"kandidat\": [6]}, \"organisasi\": {\"freq\": 4, \"kode\": 3, \"nama\": \"ORG 3: Kepemimpinan (OSIS)\", \"skor\": [80], \"kandidat\": [3]}, \"ekstrakurikuler\": {\"freq\": 4, \"kode\": 2, \"nama\": \"EKS 2: Seni\", \"skor\": [0], \"kandidat\": [2]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Ekonomi\", \"value\": \"79.1565\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Fisika\", \"value\": \"71.6867\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(43, 5, 'C2', 7, 'Kesehatan', 2, 'Komputer', 'Kedokteran', 'Teknik Informatika', 7, 2, 'Biologi', 84.0000, 'Informatika', 87.0000, 3, 'EKS 3: Sains (KIR)', 0, 'Tidak Ada', 6, 'KEMAMPUAN 6: Sains & Teknik', 3, 'ORG 3: Kepemimpinan (OSIS)', 1, 'KURSUS 1: Akademik (Bimbel)', '{\"prioritas\": {\"kursus\": 50, \"prestasi\": 0, \"kemampuan\": 50, \"organisasi\": 0, \"ekstrakurikuler\": 80}, \"alternatif\": {\"kursus\": 50, \"prestasi\": 0, \"kemampuan\": 80, \"organisasi\": 0, \"ekstrakurikuler\": 50}}', 36, 36, 78, 79, '{\"tabel1\": {\"tie\": false, \"freq\": 1, \"kode\": 7, \"mean\": [], \"nama\": \"Kesehatan\", \"runner\": 0, \"kandidat\": [], \"modeCodes\": [7]}, \"tabel2\": {\"tie\": false, \"freq\": 1, \"kode\": 2, \"mean\": [], \"nama\": \"Komputer\", \"runner\": 0, \"kandidat\": [], \"modeCodes\": [2]}, \"tabel3\": {\"tie\": false, \"freq\": 1, \"nama\": \"Kedokteran\", \"runner\": 0, \"gabungan\": [1], \"kandidat\": [\"Kedokteran\"]}, \"tabel4\": {\"tie\": false, \"freq\": 1, \"nama\": \"Teknik Informatika\", \"runner\": 0, \"gabungan\": [1], \"kandidat\": [\"Teknik Informatika\"], \"kondisi3\": null, \"setelahKondisi3\": \"Teknik Informatika\"}, \"tabel5\": {\"kursus\": {\"freq\": 1, \"kode\": 1, \"nama\": \"KURSUS 1: Akademik (Bimbel)\", \"skor\": [100], \"kandidat\": [1]}, \"prestasi\": {\"freq\": 1, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 1, \"kode\": 6, \"nama\": \"KEMAMPUAN 6: Sains & Teknik\", \"skor\": [130], \"kandidat\": [6]}, \"organisasi\": {\"freq\": 1, \"kode\": 3, \"nama\": \"ORG 3: Kepemimpinan (OSIS)\", \"skor\": [0], \"kandidat\": [3]}, \"ekstrakurikuler\": {\"freq\": 1, \"kode\": 3, \"nama\": \"EKS 3: Sains (KIR)\", \"skor\": [130], \"kandidat\": [3]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Biologi\", \"value\": \"84.0000\"}, {\"name\": \"Kimia\", \"value\": \"48.0000\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Informatika\", \"value\": \"87.0000\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(44, 5, 'C3', 2, 'Komputer', 2, 'Komputer', 'Teknik Informatika', 'Sistem Informasi', 2, 2, 'Informatika', 85.5805, 'Informatika', 85.5805, 1, 'EKS 1: Olahraga', 0, 'Tidak Ada', 4, 'KEMAMPUAN 4: Digital', 0, 'Tidak Ada', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 0}}', 20, 20, 75, 75, '{\"tabel1\": {\"tie\": false, \"freq\": 5, \"kode\": 2, \"mean\": [], \"nama\": \"Komputer\", \"runner\": 4, \"kandidat\": [], \"modeCodes\": [2]}, \"tabel2\": {\"tie\": false, \"freq\": 4, \"kode\": 2, \"mean\": [], \"nama\": \"Komputer\", \"runner\": 3, \"kandidat\": [], \"modeCodes\": [2]}, \"tabel3\": {\"tie\": false, \"freq\": 5, \"nama\": \"Teknik Informatika\", \"runner\": 0, \"gabungan\": [6], \"kandidat\": [\"Teknik Informatika\"]}, \"tabel4\": {\"tie\": false, \"freq\": 3, \"nama\": \"Sistem Informasi\", \"runner\": 1, \"gabungan\": [3], \"kandidat\": [\"Sistem Informasi\"], \"kondisi3\": null, \"setelahKondisi3\": \"Sistem Informasi\"}, \"tabel5\": {\"kursus\": {\"freq\": 12, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 11, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 7, \"kode\": 4, \"nama\": \"KEMAMPUAN 4: Digital\", \"skor\": [200], \"kandidat\": [4]}, \"organisasi\": {\"freq\": 7, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"ekstrakurikuler\": {\"freq\": 12, \"kode\": 1, \"nama\": \"EKS 1: Olahraga\", \"skor\": [0], \"kandidat\": [1]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Informatika\", \"value\": \"85.5805\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Informatika\", \"value\": \"85.5805\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(45, 5, 'C4', 4, 'Sosial', 4, 'Sosial', 'Hukum', 'Psikologi', 4, 4, 'PKN', 77.2222, 'Sosial', 76.3333, 4, 'EKS 4: Literasi (Mading)', 0, 'Tidak Ada', 3, 'KEMAMPUAN 3: Seni', 0, 'Tidak Ada', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 80}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 80}}', 16, 16, 70, 69, '{\"tabel1\": {\"tie\": true, \"freq\": 1, \"kode\": 4, \"mean\": [\"76.3333\", \"75.4444\", \"69.2222\"], \"nama\": \"Sosial\", \"runner\": 0, \"kandidat\": [4, 2, 6], \"modeCodes\": [2, 4, 6]}, \"tabel2\": {\"tie\": true, \"freq\": 1, \"kode\": 4, \"mean\": [\"76.3333\", \"75.4444\", \"71.6867\"], \"nama\": \"Sosial\", \"runner\": 0, \"kandidat\": [4, 2, 10], \"modeCodes\": [2, 4, 10]}, \"tabel3\": {\"tie\": false, \"freq\": 1, \"nama\": \"Hukum\", \"runner\": 0, \"gabungan\": [1], \"kandidat\": [\"Hukum\"]}, \"tabel4\": {\"tie\": false, \"freq\": 1, \"nama\": \"Psikologi\", \"runner\": 0, \"gabungan\": [1], \"kandidat\": [\"Psikologi\"], \"kondisi3\": null, \"setelahKondisi3\": \"Psikologi\"}, \"tabel5\": {\"kursus\": {\"freq\": 3, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 3, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 1, \"kode\": 3, \"nama\": \"KEMAMPUAN 3: Seni\", \"skor\": [0, 0, 0], \"kandidat\": [3, 4, 6]}, \"organisasi\": {\"freq\": 3, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"ekstrakurikuler\": {\"freq\": 1, \"kode\": 4, \"nama\": \"EKS 4: Literasi (Mading)\", \"skor\": [160, 0, 0], \"kandidat\": [4, 2, 3]}}, \"tieFlags\": {\"bidang1\": true, \"bidang2\": true, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"PKN\", \"value\": \"77.2222\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Sosial\", \"value\": \"76.3333\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(46, 5, 'C5', 8, 'Olahraga', 8, 'Olahraga', 'Ilmu Keolahragaan', 'Pendidikan Jasmani', 8, 8, 'PJOK', 76.7381, 'PJOK', 76.7381, 1, 'EKS 1: Olahraga', 0, 'Tidak Ada', 1, 'KEMAMPUAN 1: Olahraga', 2, 'ORG 2: Sosial', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 100}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 100}}', 40, 40, 74, 74, '{\"tabel1\": {\"tie\": false, \"freq\": 8, \"kode\": 8, \"mean\": [], \"nama\": \"Olahraga\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [8]}, \"tabel2\": {\"tie\": false, \"freq\": 5, \"kode\": 8, \"mean\": [], \"nama\": \"Olahraga\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [8]}, \"tabel3\": {\"tie\": false, \"freq\": 5, \"nama\": \"Ilmu Keolahragaan\", \"runner\": 3, \"gabungan\": [7], \"kandidat\": [\"Ilmu Keolahragaan\"]}, \"tabel4\": {\"tie\": false, \"freq\": 3, \"nama\": \"Pendidikan Jasmani\", \"runner\": 2, \"gabungan\": [6], \"kandidat\": [\"Pendidikan Jasmani\"], \"kondisi3\": null, \"setelahKondisi3\": \"Pendidikan Jasmani\"}, \"tabel5\": {\"kursus\": {\"freq\": 13, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 11, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 10, \"kode\": 1, \"nama\": \"KEMAMPUAN 1: Olahraga\", \"skor\": [200], \"kandidat\": [1]}, \"organisasi\": {\"freq\": 5, \"kode\": 2, \"nama\": \"ORG 2: Sosial\", \"skor\": [0], \"kandidat\": [2]}, \"ekstrakurikuler\": {\"freq\": 11, \"kode\": 1, \"nama\": \"EKS 1: Olahraga\", \"skor\": [200], \"kandidat\": [1]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"PJOK\", \"value\": \"76.7381\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"PJOK\", \"value\": \"76.7381\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(47, 5, 'C6', 4, 'Sosial', 4, 'Sosial', 'Ilmu Komunikasi', 'Psikologi', 4, 4, 'Sosial', 79.6039, 'Sosial', 79.6039, 2, 'EKS 2: Seni', 0, 'Tidak Ada', 5, 'KEMAMPUAN 5: Bisnis', 3, 'ORG 3: Kepemimpinan (OSIS)', 1, 'KURSUS 1: Akademik (Bimbel)', '{\"prioritas\": {\"kursus\": 30, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 80, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 30, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 80, \"ekstrakurikuler\": 0}}', 22, 22, 72, 72, '{\"tabel1\": {\"tie\": false, \"freq\": 12, \"kode\": 4, \"mean\": [], \"nama\": \"Sosial\", \"runner\": 7, \"kandidat\": [], \"modeCodes\": [4]}, \"tabel2\": {\"tie\": false, \"freq\": 8, \"kode\": 4, \"mean\": [], \"nama\": \"Sosial\", \"runner\": 7, \"kandidat\": [], \"modeCodes\": [4]}, \"tabel3\": {\"tie\": false, \"freq\": 7, \"nama\": \"Ilmu Komunikasi\", \"runner\": 3, \"gabungan\": [12], \"kandidat\": [\"Ilmu Komunikasi\"]}, \"tabel4\": {\"tie\": false, \"freq\": 5, \"nama\": \"Ilmu Komunikasi\", \"runner\": 2, \"gabungan\": [12], \"kandidat\": [\"Ilmu Komunikasi\"], \"kondisi3\": {\"audit\": [\"Psikologi\", \"Hukum\"], \"langkah\": \"D1\", \"trigger\": true}, \"setelahKondisi3\": \"Psikologi\"}, \"tabel5\": {\"kursus\": {\"freq\": 12, \"kode\": 1, \"nama\": \"KURSUS 1: Akademik (Bimbel)\", \"skor\": [60], \"kandidat\": [1]}, \"prestasi\": {\"freq\": 25, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 9, \"kode\": 5, \"nama\": \"KEMAMPUAN 5: Bisnis\", \"skor\": [0], \"kandidat\": [5]}, \"organisasi\": {\"freq\": 14, \"kode\": 3, \"nama\": \"ORG 3: Kepemimpinan (OSIS)\", \"skor\": [160], \"kandidat\": [3]}, \"ekstrakurikuler\": {\"freq\": 14, \"kode\": 2, \"nama\": \"EKS 2: Seni\", \"skor\": [0], \"kandidat\": [2]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Sosial\", \"value\": \"79.6039\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Sosial\", \"value\": \"79.6039\"}]}}, \"fallback_flag\": true, \"fallbackLangkah\": \"D1\"}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(48, 5, 'C7', 6, 'Seni', 4, 'Sosial', 'DKV', 'Hukum', 6, 4, 'S.Rupa', 71.6667, 'PKN', 67.0667, 1, 'EKS 1: Olahraga', 0, 'Tidak Ada', 4, 'KEMAMPUAN 4: Digital', 2, 'ORG 2: Sosial', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 80, \"organisasi\": 0, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 100, \"ekstrakurikuler\": 0}}', 16, 20, 66, 64, '{\"tabel1\": {\"tie\": true, \"freq\": 2, \"kode\": 6, \"mean\": [\"71.6667\", \"70.3333\"], \"nama\": \"Seni\", \"runner\": 1, \"kandidat\": [6, 8], \"modeCodes\": [6, 8]}, \"tabel2\": {\"tie\": false, \"freq\": 2, \"kode\": 4, \"mean\": [], \"nama\": \"Sosial\", \"runner\": 1, \"kandidat\": [], \"modeCodes\": [4]}, \"tabel3\": {\"tie\": false, \"freq\": 2, \"nama\": \"DKV\", \"runner\": 0, \"gabungan\": [2], \"kandidat\": [\"DKV\"]}, \"tabel4\": {\"tie\": true, \"freq\": 1, \"nama\": \"Hukum\", \"runner\": 0, \"gabungan\": [1, 1], \"kandidat\": [\"Hukum\", \"Psikologi\"], \"kondisi3\": null, \"setelahKondisi3\": \"Hukum\"}, \"tabel5\": {\"kursus\": {\"freq\": 5, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 5, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 2, \"kode\": 4, \"nama\": \"KEMAMPUAN 4: Digital\", \"skor\": [80, 0], \"kandidat\": [4, 1]}, \"organisasi\": {\"freq\": 2, \"kode\": 2, \"nama\": \"ORG 2: Sosial\", \"skor\": [100, 0], \"kandidat\": [2, 0]}, \"ekstrakurikuler\": {\"freq\": 5, \"kode\": 1, \"nama\": \"EKS 1: Olahraga\", \"skor\": [0], \"kandidat\": [1]}}, \"tieFlags\": {\"bidang1\": true, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": true}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"S.Rupa\", \"value\": \"71.6667\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"PKN\", \"value\": \"67.0667\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(49, 5, 'C8', 6, 'Seni', 6, 'Seni', 'DKV', 'Farmasi', 6, 7, 'S.Rupa', 78.7436, 'Biologi', 85.3149, 4, 'EKS 4: Literasi (Mading)', 0, 'Tidak Ada', 3, 'KEMAMPUAN 3: Seni', 0, 'Tidak Ada', 1, 'KURSUS 1: Akademik (Bimbel)', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 100, \"organisasi\": 0, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 50, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 0}}', 20, 10, 71, 73, '{\"tabel1\": {\"tie\": false, \"freq\": 5, \"kode\": 6, \"mean\": [], \"nama\": \"Seni\", \"runner\": 3, \"kandidat\": [], \"modeCodes\": [6]}, \"tabel2\": {\"tie\": false, \"freq\": 4, \"kode\": 6, \"mean\": [], \"nama\": \"Seni\", \"runner\": 2, \"kandidat\": [], \"modeCodes\": [6]}, \"tabel3\": {\"tie\": false, \"freq\": 4, \"nama\": \"DKV\", \"runner\": 1, \"gabungan\": [8], \"kandidat\": [\"DKV\"]}, \"tabel4\": {\"tie\": false, \"freq\": 4, \"nama\": \"DKV\", \"runner\": 0, \"gabungan\": [8], \"kandidat\": [\"DKV\"], \"kondisi3\": {\"langkah\": \"D2\", \"trigger\": true, \"bidangFallback\": 7, \"kandidatBidang\": [7, 10]}, \"setelahKondisi3\": \"Farmasi\"}, \"tabel5\": {\"kursus\": {\"freq\": 10, \"kode\": 1, \"nama\": \"KURSUS 1: Akademik (Bimbel)\", \"skor\": [0], \"kandidat\": [1]}, \"prestasi\": {\"freq\": 12, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 5, \"kode\": 3, \"nama\": \"KEMAMPUAN 3: Seni\", \"skor\": [200], \"kandidat\": [3]}, \"organisasi\": {\"freq\": 12, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"ekstrakurikuler\": {\"freq\": 7, \"kode\": 4, \"nama\": \"EKS 4: Literasi (Mading)\", \"skor\": [0], \"kandidat\": [4]}}, \"tieFlags\": {\"bidang1\": false, \"bidang2\": false, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"S.Rupa\", \"value\": \"78.7436\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Biologi\", \"value\": \"85.3149\"}, {\"name\": \"Kimia\", \"value\": \"71.9190\"}]}}, \"fallback_flag\": true, \"fallbackLangkah\": \"D2\"}', '2026-12-14 08:11:58', '2026-12-14 08:11:58'),
+(50, 5, 'C9', 3, 'Ekonomi', 3, 'Ekonomi', 'Akuntansi', 'Manajemen', 3, 3, 'Ekonomi', 81.4521, 'Ekonomi', 81.4521, 1, 'EKS 1: Olahraga', 0, 'Tidak Ada', 4, 'KEMAMPUAN 4: Digital', 0, 'Tidak Ada', 0, 'Tidak Ada', '{\"prioritas\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 0}, \"alternatif\": {\"kursus\": 0, \"prestasi\": 0, \"kemampuan\": 0, \"organisasi\": 0, \"ekstrakurikuler\": 0}}', 0, 0, 69, 69, '{\"tabel1\": {\"tie\": true, \"freq\": 3, \"kode\": 3, \"mean\": [\"81.4521\", \"74.2222\"], \"nama\": \"Ekonomi\", \"runner\": 2, \"kandidat\": [3, 6], \"modeCodes\": [3, 6]}, \"tabel2\": {\"tie\": true, \"freq\": 3, \"kode\": 3, \"mean\": [\"81.4521\", \"79.8518\"], \"nama\": \"Ekonomi\", \"runner\": 1, \"kandidat\": [3, 2], \"modeCodes\": [2, 3]}, \"tabel3\": {\"tie\": false, \"freq\": 2, \"nama\": \"Akuntansi\", \"runner\": 1, \"gabungan\": [2], \"kandidat\": [\"Akuntansi\"]}, \"tabel4\": {\"tie\": false, \"freq\": 2, \"nama\": \"Manajemen\", \"runner\": 1, \"gabungan\": [3], \"kandidat\": [\"Manajemen\"], \"kondisi3\": null, \"setelahKondisi3\": \"Manajemen\"}, \"tabel5\": {\"kursus\": {\"freq\": 9, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"prestasi\": {\"freq\": 9, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"kemampuan\": {\"freq\": 4, \"kode\": 4, \"nama\": \"KEMAMPUAN 4: Digital\", \"skor\": [0], \"kandidat\": [4]}, \"organisasi\": {\"freq\": 5, \"kode\": 0, \"nama\": \"Tidak Ada\", \"skor\": [0], \"kandidat\": [0]}, \"ekstrakurikuler\": {\"freq\": 8, \"kode\": 1, \"nama\": \"EKS 1: Olahraga\", \"skor\": [0], \"kandidat\": [1]}}, \"tieFlags\": {\"bidang1\": true, \"bidang2\": true, \"jurusan1\": false, \"jurusan2\": false}, \"hitungBobot\": {\"prioritas\": {\"mapelKandidat\": [{\"name\": \"Ekonomi\", \"value\": \"81.4521\"}]}, \"alternatif\": {\"mapelKandidat\": [{\"name\": \"Ekonomi\", \"value\": \"81.4521\"}]}}, \"fallback_flag\": false, \"fallbackLangkah\": null}', '2026-12-14 08:11:58', '2026-12-14 08:11:58');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `profiling_recommendation`
+--
+
+CREATE TABLE `profiling_recommendation` (
+  `id` bigint NOT NULL,
+  `profiling_run_id` bigint NOT NULL,
+  `siswa_periode_id` bigint NOT NULL,
+  `cluster_code` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `jurusan_prioritas` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bobot_prioritas` int NOT NULL,
+  `jurusan_alternatif` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bobot_alternatif` int NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `profiling_recommendation`
+--
+
+INSERT INTO `profiling_recommendation` (`id`, `profiling_run_id`, `siswa_periode_id`, `cluster_code`, `jurusan_prioritas`, `bobot_prioritas`, `jurusan_alternatif`, `bobot_alternatif`, `created_at`) VALUES
+(421, 5, 1, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(422, 5, 2, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(423, 5, 3, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(424, 5, 4, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(425, 5, 5, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(426, 5, 6, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(427, 5, 7, 'C7', 'DKV', 66, 'Hukum', 64, '2026-12-14 08:11:58'),
+(428, 5, 8, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(429, 5, 9, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(430, 5, 10, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(431, 5, 11, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(432, 5, 12, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(433, 5, 13, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(434, 5, 14, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(435, 5, 15, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(436, 5, 16, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(437, 5, 17, 'C2', 'Kedokteran', 78, 'Teknik Informatika', 79, '2026-12-14 08:11:58'),
+(438, 5, 18, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(439, 5, 19, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(440, 5, 20, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(441, 5, 21, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(442, 5, 22, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(443, 5, 23, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(444, 5, 24, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(445, 5, 25, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(446, 5, 26, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(447, 5, 27, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(448, 5, 28, 'C4', 'Hukum', 70, 'Psikologi', 69, '2026-12-14 08:11:58'),
+(449, 5, 29, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(450, 5, 30, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(451, 5, 31, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(452, 5, 32, 'C4', 'Hukum', 70, 'Psikologi', 69, '2026-12-14 08:11:58'),
+(453, 5, 33, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(454, 5, 34, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(455, 5, 35, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(456, 5, 36, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(457, 5, 37, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(458, 5, 38, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(459, 5, 39, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(460, 5, 40, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(461, 5, 41, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(462, 5, 42, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(463, 5, 43, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(464, 5, 44, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(465, 5, 45, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(466, 5, 46, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(467, 5, 47, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(468, 5, 48, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(469, 5, 49, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(470, 5, 50, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(471, 5, 51, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(472, 5, 52, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(473, 5, 53, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(474, 5, 54, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(475, 5, 55, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(476, 5, 56, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(477, 5, 57, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(478, 5, 58, 'C7', 'DKV', 66, 'Hukum', 64, '2026-12-14 08:11:58'),
+(479, 5, 59, 'C7', 'DKV', 66, 'Hukum', 64, '2026-12-14 08:11:58'),
+(480, 5, 60, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(481, 5, 61, 'C7', 'DKV', 66, 'Hukum', 64, '2026-12-14 08:11:58'),
+(482, 5, 62, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(483, 5, 63, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(484, 5, 64, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(485, 5, 65, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(486, 5, 66, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(487, 5, 67, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(488, 5, 68, 'C7', 'DKV', 66, 'Hukum', 64, '2026-12-14 08:11:58'),
+(489, 5, 69, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(490, 5, 70, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(491, 5, 71, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(492, 5, 72, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(493, 5, 73, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(494, 5, 74, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(495, 5, 75, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(496, 5, 76, 'C3', 'Teknik Informatika', 75, 'Sistem Informasi', 75, '2026-12-14 08:11:58'),
+(497, 5, 77, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(498, 5, 78, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(499, 5, 79, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(500, 5, 80, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(501, 5, 81, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(502, 5, 82, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(503, 5, 83, 'C4', 'Hukum', 70, 'Psikologi', 69, '2026-12-14 08:11:58'),
+(504, 5, 84, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(505, 5, 85, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(506, 5, 86, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(507, 5, 87, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(508, 5, 88, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(509, 5, 89, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(510, 5, 90, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(511, 5, 91, 'C1', 'Teknik Industri', 64, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(512, 5, 92, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(513, 5, 93, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(514, 5, 94, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(515, 5, 95, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(516, 5, 96, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(517, 5, 97, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(518, 5, 98, 'C9', 'Akuntansi', 69, 'Manajemen', 69, '2026-12-14 08:11:58'),
+(519, 5, 99, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(520, 5, 100, 'C5', 'Ilmu Keolahragaan', 74, 'Pendidikan Jasmani', 74, '2026-12-14 08:11:58'),
+(521, 5, 101, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(522, 5, 102, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58'),
+(523, 5, 103, 'C10', 'Manajemen', 71, 'Teknik Industri', 67, '2026-12-14 08:11:58'),
+(524, 5, 104, 'C8', 'DKV', 71, 'Farmasi', 73, '2026-12-14 08:11:58'),
+(525, 5, 105, 'C6', 'Ilmu Komunikasi', 72, 'Psikologi', 72, '2026-12-14 08:11:58');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `profiling_run`
+--
+
+CREATE TABLE `profiling_run` (
+  `id` bigint NOT NULL,
+  `kmeans_run_id` bigint NOT NULL,
+  `status` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `started_at` datetime DEFAULT NULL,
+  `completed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `profiling_run`
+--
+
+INSERT INTO `profiling_run` (`id`, `kmeans_run_id`, `status`, `started_at`, `completed_at`, `created_at`, `updated_at`) VALUES
+(5, 1, 'COMPLETED', '2026-12-14 15:11:58', '2026-12-14 15:11:58', '2026-12-14 08:11:58', '2026-12-14 08:11:58');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `recommendation`
 --
 
@@ -3081,6 +3291,7 @@ INSERT INTO `_prisma_migrations` (`id`, `checksum`, `finished_at`, `migration_na
 ('2a50f573-90cd-413a-b61a-a5b7dcfecdd4', '6d8037fbe9c15321dc29f579890a98f8f787598436b52fde07aebb8822caedc1', '2026-10-07 15:39:12.619', '20261007153912_remove_admin_email', NULL, NULL, '2026-10-07 15:39:12.379', 1),
 ('67c5c99b-f286-45d4-b1e8-ec008b7461d1', '7d3c79839d13da2425e0cd32c820734fac3c12599754c8a97655b637f160452d', '2026-10-15 14:18:44.505', '20261015134835_add_preprocessing_config', NULL, NULL, '2026-10-15 14:18:42.127', 1),
 ('6838f1a0-3ef4-46c0-bd61-360f21ecbe6e', 'a5d31fe4fd07c5c09c37229ea9eb9abd1728d6c94c16e0431553214a3308e0d5', '2026-10-02 06:38:19.410', '20261001000000_init_erd', '', NULL, '2026-10-02 06:38:19.410', 0),
+('c86bbab2-3d3a-47b9-9b06-58edb7777d6e', 'dd52844be591e2613d43b30d20337e6b21dbabd64dce7033f7973a19c7bad1da', '2026-11-30 16:33:25.346', '20261130000000_add_profiling_isolated_tables', NULL, NULL, '2026-11-30 16:33:23.768', 1),
 ('d54d7923-b89c-4246-99b9-660a68917767', 'ce6e9fb3778e03569251ea5ae0f3a040fd411f058d412611f03290dfb86d2a54', '2026-10-02 07:10:20.045', '20261002071019_add_admin_status', NULL, NULL, '2026-10-02 07:10:19.923', 1);
 
 --
@@ -3207,6 +3418,30 @@ ALTER TABLE `preprocessing_run`
   ADD PRIMARY KEY (`id`),
   ADD KEY `periode_id` (`periode_id`),
   ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Indexes for table `profiling_cluster_profile`
+--
+ALTER TABLE `profiling_cluster_profile`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `profiling_cluster_profile_run_cluster_key` (`profiling_run_id`,`cluster_code`),
+  ADD KEY `profiling_cluster_profile_run_id_idx` (`profiling_run_id`);
+
+--
+-- Indexes for table `profiling_recommendation`
+--
+ALTER TABLE `profiling_recommendation`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `profiling_recommendation_run_siswa_key` (`profiling_run_id`,`siswa_periode_id`),
+  ADD KEY `profiling_recommendation_run_id_idx` (`profiling_run_id`),
+  ADD KEY `profiling_recommendation_siswa_periode_id_idx` (`siswa_periode_id`);
+
+--
+-- Indexes for table `profiling_run`
+--
+ALTER TABLE `profiling_run`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `profiling_run_kmeans_run_id_key` (`kmeans_run_id`);
 
 --
 -- Indexes for table `recommendation`
@@ -3354,6 +3589,24 @@ ALTER TABLE `preprocessing_run`
   MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
+-- AUTO_INCREMENT for table `profiling_cluster_profile`
+--
+ALTER TABLE `profiling_cluster_profile`
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+
+--
+-- AUTO_INCREMENT for table `profiling_recommendation`
+--
+ALTER TABLE `profiling_recommendation`
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=526;
+
+--
+-- AUTO_INCREMENT for table `profiling_run`
+--
+ALTER TABLE `profiling_run`
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `recommendation`
 --
 ALTER TABLE `recommendation`
@@ -3477,6 +3730,25 @@ ALTER TABLE `non_akademik`
 ALTER TABLE `preprocessing_run`
   ADD CONSTRAINT `preprocessing_run_ibfk_1` FOREIGN KEY (`periode_id`) REFERENCES `periode` (`id`) ON DELETE RESTRICT,
   ADD CONSTRAINT `preprocessing_run_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `admins` (`id`) ON DELETE RESTRICT;
+
+--
+-- Constraints for table `profiling_cluster_profile`
+--
+ALTER TABLE `profiling_cluster_profile`
+  ADD CONSTRAINT `profiling_cluster_profile_ibfk_1` FOREIGN KEY (`profiling_run_id`) REFERENCES `profiling_run` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `profiling_recommendation`
+--
+ALTER TABLE `profiling_recommendation`
+  ADD CONSTRAINT `profiling_recommendation_ibfk_1` FOREIGN KEY (`profiling_run_id`) REFERENCES `profiling_run` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `profiling_recommendation_ibfk_2` FOREIGN KEY (`siswa_periode_id`) REFERENCES `siswa_periode` (`id`) ON DELETE RESTRICT;
+
+--
+-- Constraints for table `profiling_run`
+--
+ALTER TABLE `profiling_run`
+  ADD CONSTRAINT `profiling_run_ibfk_1` FOREIGN KEY (`kmeans_run_id`) REFERENCES `kmeans_run` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `recommendation`
