@@ -1,5 +1,4 @@
 ## Struktur File (latest) git ls-tree --name-only -r HEAD
-git ls-tree --name-only -r HEAD
 .gitignore
 LICENSE
 README.md
@@ -8,8 +7,10 @@ client/index.html
 client/package.json
 client/src/App.jsx
 client/src/api/kmeans.js
+client/src/api/laporan.js
 client/src/api/profiling.js
 client/src/assets/widuri.png
+client/src/assets/yayasan.png
 client/src/components/RequireAuth.jsx
 client/src/components/domain/ActivatePeriodeDialog.jsx
 client/src/components/domain/AdminFormFields.jsx
@@ -72,6 +73,7 @@ client/src/components/ui/ProfileMenu.jsx
 client/src/components/ui/ThemeMenu.jsx
 client/src/components/ui/Tooltip.jsx
 client/src/constants/kmeans.js
+client/src/constants/report.js
 client/src/context/AuthContext.jsx
 client/src/hooks/useActivatePeriode.js
 client/src/hooks/useAdmins.js
@@ -80,6 +82,7 @@ client/src/hooks/useCreatePeriode.js
 client/src/hooks/useDashboardSummary.js
 client/src/hooks/useDeleteAdmin.js
 client/src/hooks/useKMeans.js
+client/src/hooks/useLaporan.js
 client/src/hooks/usePeriodes.js
 client/src/hooks/usePreprocessing.js
 client/src/hooks/useProfiling.js
@@ -92,6 +95,8 @@ client/src/lib/api.js
 client/src/lib/authStorage.js
 client/src/lib/constants.js
 client/src/lib/format.js
+client/src/lib/reportDoc.js
+client/src/lib/reportPdf.js
 client/src/lib/utils.js
 client/src/main.jsx
 client/src/pages/AdminPage.jsx
@@ -106,6 +111,10 @@ client/src/pages/KMeans/components/StatCards.jsx
 client/src/pages/KMeans/components/charts/BarColumns.jsx
 client/src/pages/KMeans/components/charts/ParallelCoords.jsx
 client/src/pages/KMeans/components/charts/ScatterBubble.jsx
+client/src/pages/Laporan/LaporanPage.jsx
+client/src/pages/Laporan/components/LaporanEmptyState.jsx
+client/src/pages/Laporan/components/ReportPreviewPanel.jsx
+client/src/pages/Laporan/components/ReportSidebarPanel.jsx
 client/src/pages/LoginPage.jsx
 client/src/pages/PeriodePage.jsx
 client/src/pages/PreprocessingPage.jsx
@@ -129,10 +138,7 @@ docs/DESIGN.md
 docs/PRD_Kmeans.md
 docs/RULES_REKOMENDASI.md
 docs/RUMUS_REKOMENDASI.md
-docs/Rules_Rekomendasi_Final.txt
-docs/Rumus_Rekomendasi.txt
 docs/allMD.txt
-docs/test.txt
 package-lock.json
 package.json
 server/.env.example
