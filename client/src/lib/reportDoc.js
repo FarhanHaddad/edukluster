@@ -1,6 +1,9 @@
 import { SCHOOL_IDENTITY, REPORT_TITLE, REPORT_META } from '../constants/report.js';
 import { KMEANS_PALETTE } from '../constants/kmeans.js';
 
+const PAGE_MARGINS = [28, 26, 28, 32];
+const CONTENT_W = 595.28 - PAGE_MARGINS[0] - PAGE_MARGINS[2];
+
 const MONTH_ID = [
   'Jan',
   'Feb',
@@ -177,15 +180,14 @@ function buildKopLetterhead() {
       { image: 'yayasan', width: 60 },
     ],
     columnGap: 4,
-    margin: [0, 0, 0, 6],
   };
 
   const doubleRule = {
     canvas: [
-      { type: 'line', x1: 0, y1: 0, x2: 539, y2: 0, lineWidth: 1.8, lineColor: '#18181B' },
-      { type: 'line', x1: 0, y1: 3, x2: 539, y2: 3, lineWidth: 0.8, lineColor: '#18181B' },
+      { type: 'line', x1: 0, y1: 6, x2: CONTENT_W, y2: 6, lineWidth: 2.4 },
+      { type: 'line', x1: 0, y1: 9.5, x2: CONTENT_W, y2: 9.5, lineWidth: 0.9 },
     ],
-    margin: [0, 0, 0, 8],
+    margin: [0, 6, 0, 14],
   };
 
   return [kopRow, doubleRule];
@@ -248,16 +250,14 @@ function buildClassTable(group) {
  * footer konsisten, TANPA blok tanda tangan/stempel.
  */
 export function buildReportDoc({
+  groups,
   kmeans,
-  profiling,
   admin,
   periodeLabel,
   logos,
   completedAt = null,
   printedAt = new Date(),
 }) {
-  const groups = buildMergedReportGroups({ kmeans, profiling });
-
   const adminName = admin?.username || 'Admin SMA Widuri';
   const printTimestamp = formatReportTimestamp(printedAt);
   const periodeText = periodeLabel || '—';
@@ -299,7 +299,7 @@ export function buildReportDoc({
   return {
     pageSize: 'A4',
     pageOrientation: 'portrait',
-    pageMargins: [28, 26, 28, 32],
+    pageMargins: PAGE_MARGINS,
     images: { widuri: logos.widuri, yayasan: logos.yayasan },
     defaultStyle: {
       font: 'Roboto',
@@ -328,7 +328,7 @@ export function buildReportDoc({
       footerText: { fontSize: 7, color: '#71717A' },
     },
     footer: (currentPage, pageCount) => ({
-      margin: [28, 8, 28, 0],
+      margin: [PAGE_MARGINS[0], 8, PAGE_MARGINS[2], 0],
       columns: [
         {
           text: `Halaman ${currentPage} dari ${pageCount} • Dibuat oleh EduCluster • ${printTimestamp} • dicetak oleh ${adminName}`,

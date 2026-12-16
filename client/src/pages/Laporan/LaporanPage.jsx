@@ -46,8 +46,7 @@ export default function LaporanPage() {
 
   const [logos, setLogos] = useState(null);
   const [logoError, setLogoError] = useState('');
-  const [previewUrl, setPreviewUrl] = useState('');
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [preview, setPreview] = useState(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [pdfRuntimeError, setPdfRuntimeError] = useState('');
   const [previewNonce, setPreviewNonce] = useState(0);
@@ -86,7 +85,7 @@ export default function LaporanPage() {
 
   const filename = useMemo(() => REPORT_FILENAME(periodeNama), [periodeNama]);
 
-  const docBundle = useMemo(() => {
+  const { groups, docDefinition, buildError } = useMemo(() => {
     if (!isReady || !kmeansData || !profilingData || !logos) {
       return { groups: [], docDefinition: null, buildError: '' };
     }
@@ -96,8 +95,8 @@ export default function LaporanPage() {
         profiling: profilingData,
       });
       const docDefinition = buildReportDoc({
+        groups,
         kmeans: kmeansData,
-        profiling: profilingData,
         admin,
         periodeLabel: periodeNama,
         logos,
@@ -114,47 +113,32 @@ export default function LaporanPage() {
   }, [isReady, kmeansData, profilingData, admin, periodeNama, logos, kmeansCompletedAt]);
 
   useEffect(() => {
-    if (!isReady || !docBundle.docDefinition || logoError || docBundle.buildError) {
-      setPreviewUrl('');
-      return undefined;
-    }
+    if (!docDefinition) return undefined;
+
     let cancelled = false;
     let generatedUrl = '';
-    setIsGeneratingPdf(true);
     setPdfRuntimeError('');
 
-    getBlob(docBundle.docDefinition)
+    getBlob(docDefinition)
       .then((blob) => {
         if (cancelled) return;
         generatedUrl = URL.createObjectURL(blob);
-        setPreviewUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return generatedUrl;
-        });
+        setPreview({ docDefinition, nonce: previewNonce, url: generatedUrl });
       })
       .catch((err) => {
         if (cancelled) return;
         setPdfRuntimeError(err?.message || 'Gagal merender PDF via pdfmake.');
-      })
-      .finally(() => {
-        if (!cancelled) setIsGeneratingPdf(false);
       });
 
     return () => {
       cancelled = true;
-      if (generatedUrl) {
-        URL.revokeObjectURL(generatedUrl);
-      }
+      if (generatedUrl) URL.revokeObjectURL(generatedUrl);
     };
-  }, [isReady, docBundle.docDefinition, docBundle.buildError, logoError, previewNonce]);
+  }, [docDefinition, previewNonce]);
 
-  useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-      }
-    };
-  }, [previewUrl]);
+  const previewUrl = preview?.docDefinition === docDefinition && preview?.nonce === previewNonce
+    ? preview.url
+    : '';
 
   const handleRunProfiling = () => {
     executeProfiling({
@@ -178,9 +162,9 @@ export default function LaporanPage() {
   };
 
   const handlePrint = useCallback(async () => {
-    if (!docBundle.docDefinition) return;
+    if (!docDefinition || !previewUrl) return;
     try {
-      await cetak(docBundle.docDefinition, iframeRef);
+      await cetak(docDefinition, iframeRef);
     } catch (err) {
       setToast({
         open: true,
@@ -189,13 +173,13 @@ export default function LaporanPage() {
         tone: 'danger',
       });
     }
-  }, [docBundle.docDefinition]);
+  }, [docDefinition, previewUrl]);
 
   const handleDownload = useCallback(async () => {
-    if (!docBundle.docDefinition || isDownloading) return;
+    if (!docDefinition || !previewUrl || isDownloading) return;
     setIsDownloading(true);
     try {
-      await download(docBundle.docDefinition, filename);
+      await download(docDefinition, filename);
       setToast({
         open: true,
         title: 'Laporan berhasil diunduh',
@@ -212,16 +196,16 @@ export default function LaporanPage() {
     } finally {
       setIsDownloading(false);
     }
-  }, [docBundle.docDefinition, filename, isDownloading]);
+  }, [docDefinition, previewUrl, filename, isDownloading]);
 
   const totalStudents =
-    docBundle.groups.reduce((sum, g) => sum + g.rows.length, 0) ||
+    groups.reduce((sum, g) => sum + g.rows.length, 0) ||
     profilingData?.summary?.totalStudents ||
     kmeansData?.summary?.totalStudents ||
     0;
   const metaLine = formatReportMeta({ kmeans: kmeansData, admin, completedAt: kmeansCompletedAt });
 
-  const combinedPdfError = logoError || docBundle.buildError || pdfRuntimeError;
+  const combinedPdfError = logoError || buildError || pdfRuntimeError;
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -274,19 +258,19 @@ export default function LaporanPage() {
           <ReportPreviewPanel
             iframeRef={iframeRef}
             previewUrl={previewUrl}
-            isGenerating={isGeneratingPdf || !logos}
+            isGenerating={!previewUrl}
             pdfError={combinedPdfError}
             onRetry={() => setPreviewNonce((n) => n + 1)}
-            pageCount={docBundle.groups.length}
+            pageCount={groups.length}
             totalRows={totalStudents}
           />
           <ReportSidebarPanel
-            groups={docBundle.groups}
+            groups={groups}
             filename={filename}
             onPrint={handlePrint}
             onDownload={handleDownload}
             isBusy={isDownloading}
-            disabled={Boolean(combinedPdfError) || !docBundle.docDefinition}
+            disabled={Boolean(combinedPdfError) || !previewUrl}
           />
         </div>
       )}
