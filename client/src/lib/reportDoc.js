@@ -160,37 +160,23 @@ export function buildMergedReportGroups({ kmeans, profiling }) {
   });
 }
 
-function buildKopLetterhead(logoBase64) {
-  const contactLine = SCHOOL_IDENTITY.email
-    ? `${SCHOOL_IDENTITY.telepon} • ${SCHOOL_IDENTITY.email}`
-    : SCHOOL_IDENTITY.telepon;
-
+function buildKopLetterhead() {
   const kopRow = {
     columns: [
-      logoBase64
-        ? {
-            image: logoBase64,
-            width: 38,
-            height: 38,
-            margin: [0, 2, 0, 0],
-          }
-        : {
-            text: '',
-            width: 38,
-          },
+      { image: 'widuri', width: 60 },
       {
         width: '*',
-        margin: [0, 0, 38, 0],
         stack: [
-          { text: SCHOOL_IDENTITY.yayasan, style: 'kopYayasan', alignment: 'center' },
-          { text: SCHOOL_IDENTITY.sekolah, style: 'kopSekolah', alignment: 'center' },
-          { text: SCHOOL_IDENTITY.akreditasi, style: 'kopAkreditasi', alignment: 'center' },
-          { text: SCHOOL_IDENTITY.alamat, style: 'kopAddress', alignment: 'center' },
-          { text: contactLine, style: 'kopAddress', alignment: 'center' },
+          { text: SCHOOL_IDENTITY.yayasan, style: 'kopYayasan' },
+          { text: SCHOOL_IDENTITY.sekolah, style: 'kopSekolah' },
+          { text: SCHOOL_IDENTITY.akreditasi, style: 'kopAkreditasi' },
+          { text: SCHOOL_IDENTITY.alamat, style: 'kopAddress' },
+          { text: SCHOOL_IDENTITY.kontak, style: 'kopAddress' },
         ],
       },
+      { image: 'yayasan', width: 60 },
     ],
-    columnGap: 10,
+    columnGap: 4,
     margin: [0, 0, 0, 6],
   };
 
@@ -266,7 +252,7 @@ export function buildReportDoc({
   profiling,
   admin,
   periodeLabel,
-  logoBase64,
+  logos,
   completedAt = null,
   printedAt = new Date(),
 }) {
@@ -281,7 +267,7 @@ export function buildReportDoc({
 
   groups.forEach((group, index) => {
     const pageItems = [
-      ...buildKopLetterhead(logoBase64),
+      ...buildKopLetterhead(),
       {
         text: REPORT_TITLE,
         style: 'reportTitle',
@@ -314,16 +300,17 @@ export function buildReportDoc({
     pageSize: 'A4',
     pageOrientation: 'portrait',
     pageMargins: [28, 26, 28, 32],
+    images: { widuri: logos.widuri, yayasan: logos.yayasan },
     defaultStyle: {
       font: 'Roboto',
       fontSize: 8,
       color: '#18181B',
     },
     styles: {
-      kopYayasan: { fontSize: 8.5, bold: true, color: '#18181B' },
-      kopSekolah: { fontSize: 10.5, bold: true, color: '#18181B', margin: [0, 1, 0, 1] },
-      kopAkreditasi: { fontSize: 8, bold: true, color: '#18181B' },
-      kopAddress: { fontSize: 7, color: '#52525B', margin: [0, 0.5, 0, 0] },
+      kopYayasan: { alignment: 'center', fontSize: 12, bold: true },
+      kopSekolah: { alignment: 'center', fontSize: 14, bold: true },
+      kopAkreditasi: { alignment: 'center', fontSize: 10, bold: true },
+      kopAddress: { alignment: 'center', fontSize: 9 },
       reportTitle: { fontSize: 9.5, bold: true, color: '#18181B' },
       reportSub: { fontSize: 8.5, bold: true, color: '#3F3F46' },
       reportMeta: { fontSize: 7.5, color: '#52525B' },

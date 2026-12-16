@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import widuri from '../../assets/widuri.png';
+import yayasan from '../../assets/yayasan.png';
 import { useAuth } from '../../context/AuthContext';
 import useDashboardSummary from '../../hooks/useDashboardSummary';
 import { useLaporan } from '../../hooks/useLaporan';
@@ -43,7 +44,7 @@ export default function LaporanPage() {
     refetchAll,
   } = useLaporan(periodeId);
 
-  const [logoBase64, setLogoBase64] = useState(null);
+  const [logos, setLogos] = useState(null);
   const [logoError, setLogoError] = useState('');
   const [previewUrl, setPreviewUrl] = useState('');
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
@@ -59,10 +60,10 @@ export default function LaporanPage() {
 
   useEffect(() => {
     let active = true;
-    logoToBase64(widuri)
-      .then((dataUrl) => {
+    Promise.all([logoToBase64(widuri), logoToBase64(yayasan)])
+      .then(([widuriBase64, yayasanBase64]) => {
         if (!active) return;
-        setLogoBase64(dataUrl);
+        setLogos({ widuri: widuriBase64, yayasan: yayasanBase64 });
         setLogoError('');
       })
       .catch((err) => {
@@ -86,7 +87,7 @@ export default function LaporanPage() {
   const filename = useMemo(() => REPORT_FILENAME(periodeNama), [periodeNama]);
 
   const docBundle = useMemo(() => {
-    if (!isReady || !kmeansData || !profilingData) {
+    if (!isReady || !kmeansData || !profilingData || !logos) {
       return { groups: [], docDefinition: null, buildError: '' };
     }
     try {
@@ -99,7 +100,7 @@ export default function LaporanPage() {
         profiling: profilingData,
         admin,
         periodeLabel: periodeNama,
-        logoBase64,
+        logos,
         completedAt: kmeansCompletedAt,
       });
       return { groups, docDefinition, buildError: '' };
@@ -110,17 +111,13 @@ export default function LaporanPage() {
         buildError: err?.message || 'Gagal menyusun dokumen laporan PDF.',
       };
     }
-  }, [isReady, kmeansData, profilingData, admin, periodeNama, logoBase64, kmeansCompletedAt]);
+  }, [isReady, kmeansData, profilingData, admin, periodeNama, logos, kmeansCompletedAt]);
 
   useEffect(() => {
     if (!isReady || !docBundle.docDefinition || logoError || docBundle.buildError) {
       setPreviewUrl('');
       return undefined;
     }
-    if (!logoBase64) {
-      return undefined;
-    }
-
     let cancelled = false;
     let generatedUrl = '';
     setIsGeneratingPdf(true);
@@ -149,7 +146,7 @@ export default function LaporanPage() {
         URL.revokeObjectURL(generatedUrl);
       }
     };
-  }, [isReady, docBundle.docDefinition, docBundle.buildError, logoBase64, logoError, previewNonce]);
+  }, [isReady, docBundle.docDefinition, docBundle.buildError, logoError, previewNonce]);
 
   useEffect(() => {
     return () => {
@@ -277,7 +274,7 @@ export default function LaporanPage() {
           <ReportPreviewPanel
             iframeRef={iframeRef}
             previewUrl={previewUrl}
-            isGenerating={isGeneratingPdf || !logoBase64}
+            isGenerating={isGeneratingPdf || !logos}
             pdfError={combinedPdfError}
             onRetry={() => setPreviewNonce((n) => n + 1)}
             pageCount={docBundle.groups.length}
