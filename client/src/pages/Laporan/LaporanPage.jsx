@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import useDashboardSummary from '../../hooks/useDashboardSummary';
 import { useLaporan } from '../../hooks/useLaporan';
 import { REPORT_FILENAME, REPORT_META } from '../../constants/report';
-import { buildMergedReportGroups, buildReportDoc, formatReportTimestamp } from '../../lib/reportDoc';
+import { buildMergedReportGroups, buildReportDoc, formatReportMeta } from '../../lib/reportDoc';
 import { logoToBase64, getBlob, download, cetak } from '../../lib/reportPdf';
 import PageHeader from '../../components/domain/PageHeader';
 import PeriodChip from '../../components/domain/PeriodChip';
@@ -77,13 +77,11 @@ export default function LaporanPage() {
   const isReady = statusState === 'ready';
 
   const kmeansCompletedAt = useMemo(() => {
-    const runs = summary?.recentRuns ?? [];
-    if (kmeansData?.runId) {
-      const matched = runs.find((r) => Number(r.id) === Number(kmeansData.runId));
-      if (matched?.completedAt) return matched.completedAt;
-    }
-    return runs[0]?.completedAt ?? profilingData?.completedAt ?? null;
-  }, [summary, kmeansData, profilingData]);
+    const runId = kmeansData?.runId;
+    if (runId == null) return null;
+    const matched = summary?.recentRuns?.find((run) => Number(run.id) === Number(runId));
+    return matched?.completedAt ?? null;
+  }, [summary, kmeansData]);
 
   const filename = useMemo(() => REPORT_FILENAME(periodeNama), [periodeNama]);
 
@@ -224,9 +222,7 @@ export default function LaporanPage() {
     profilingData?.summary?.totalStudents ||
     kmeansData?.summary?.totalStudents ||
     0;
-  const totalClusters = profilingData?.summary?.totalClusters ?? kmeansData?.summary?.k ?? 10;
-  const dbiScore = kmeansData?.dbiScore ?? '—';
-  const adminUsername = admin?.username ?? '—';
+  const metaLine = formatReportMeta({ kmeans: kmeansData, admin, completedAt: kmeansCompletedAt });
 
   const combinedPdfError = logoError || docBundle.buildError || pdfRuntimeError;
 
@@ -247,35 +243,7 @@ export default function LaporanPage() {
         />
 
         <div className="text-xs text-muted">
-          {isReady ? (
-            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              <span>
-                <span className="font-mono text-ink">{totalStudents}</span> siswa
-              </span>
-              <span>•</span>
-              <span>
-                <span className="font-mono text-ink">{totalClusters}</span> cluster
-              </span>
-              <span>•</span>
-              <span>
-                Run{' '}
-                <span className="font-mono text-ink">
-                  {formatReportTimestamp(kmeansCompletedAt)}
-                </span>
-              </span>
-              <span>•</span>
-              <span>oleh {adminUsername}</span>
-              <span>•</span>
-              <span>
-                DBI <span className="font-mono text-ink">{dbiScore}</span>
-              </span>
-            </p>
-          ) : (
-            <p className="font-mono">
-              Run: {kmeansData?.status === 'COMPLETED' ? formatReportTimestamp(kmeansCompletedAt) : '—'}{' '}
-              • oleh {kmeansData?.status === 'COMPLETED' ? adminUsername : '—'} • DBI {dbiScore}
-            </p>
-          )}
+          <p className="font-mono">{metaLine}</p>
         </div>
       </div>
 

@@ -28,6 +28,12 @@ export function formatReportTimestamp(value) {
   return `${day} ${mon} ${year}, ${hh}:${mm}`;
 }
 
+export function formatReportMeta({ kmeans, admin, completedAt }) {
+  const totalIterations = kmeans?.totalIterations ?? kmeans?.iterations?.length ?? '—';
+  const adminName = admin?.username || 'Admin SMA Widuri';
+  return `Run: ${formatReportTimestamp(completedAt)} • dicetak oleh ${adminName} • K=${REPORT_META.k} • ${totalIterations} iterasi`;
+}
+
 function getClusterStyleColor(clusterLabel) {
   const num = Number(String(clusterLabel ?? '').replace(/[^0-9]/g, ''));
   if (!Number.isFinite(num) || num < 1) return '#18181B';
@@ -266,14 +272,10 @@ export function buildReportDoc({
 }) {
   const groups = buildMergedReportGroups({ kmeans, profiling });
 
-  const kCount = kmeans?.summary?.k ?? REPORT_META.k;
-  const totalIterations = kmeans?.totalIterations ?? kmeans?.iterations?.length ?? '—';
   const adminName = admin?.username || 'Admin SMA Widuri';
-  const runTimestamp = formatReportTimestamp(completedAt ?? profiling?.completedAt);
   const printTimestamp = formatReportTimestamp(printedAt);
   const periodeText = periodeLabel || '—';
-
-  const metaLine = `Run: ${runTimestamp} • dicetak oleh ${adminName} • K=${kCount} • ${totalIterations} iterasi`;
+  const metaLine = formatReportMeta({ kmeans, admin, completedAt });
 
   const content = [];
 
