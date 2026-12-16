@@ -7,7 +7,12 @@ import { useAuth } from '../../context/AuthContext';
 import useDashboardSummary from '../../hooks/useDashboardSummary';
 import { useLaporan } from '../../hooks/useLaporan';
 import { REPORT_FILENAME, REPORT_META } from '../../constants/report';
-import { buildMergedReportGroups, buildReportDoc, formatReportMeta } from '../../lib/reportDoc';
+import {
+  buildMergedReportGroups,
+  buildReportDoc,
+  cloneReportDocForRender,
+  formatReportMeta,
+} from '../../lib/reportDoc';
 import { logoToBase64, getBlob, download, cetak } from '../../lib/reportPdf';
 import PageHeader from '../../components/domain/PageHeader';
 import PeriodChip from '../../components/domain/PeriodChip';
@@ -119,7 +124,7 @@ export default function LaporanPage() {
     let generatedUrl = '';
     setPdfRuntimeError('');
 
-    getBlob(docDefinition)
+    getBlob(cloneReportDocForRender(docDefinition))
       .then((blob) => {
         if (cancelled) return;
         generatedUrl = URL.createObjectURL(blob);
@@ -164,7 +169,7 @@ export default function LaporanPage() {
   const handlePrint = useCallback(async () => {
     if (!docDefinition || !previewUrl) return;
     try {
-      await cetak(docDefinition, iframeRef);
+      await cetak(cloneReportDocForRender(docDefinition), iframeRef);
     } catch (err) {
       setToast({
         open: true,
@@ -179,7 +184,7 @@ export default function LaporanPage() {
     if (!docDefinition || !previewUrl || isDownloading) return;
     setIsDownloading(true);
     try {
-      await download(docDefinition, filename);
+      await download(cloneReportDocForRender(docDefinition), filename);
       setToast({
         open: true,
         title: 'Laporan berhasil diunduh',

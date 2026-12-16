@@ -1,4 +1,4 @@
-import { SCHOOL_IDENTITY, REPORT_TITLE, REPORT_META } from '../constants/report.js';
+import { SCHOOL_IDENTITY, REPORT_FILENAME, REPORT_TITLE, REPORT_META } from '../constants/report.js';
 import { KMEANS_PALETTE } from '../constants/kmeans.js';
 
 const PAGE_MARGINS = [28, 26, 28, 32];
@@ -163,6 +163,16 @@ export function buildMergedReportGroups({ kmeans, profiling }) {
   });
 }
 
+// pdfmake mutates layout nodes in place, including the letterhead canvas coordinates.
+// Copy the report's plain objects and arrays, retaining footer and table layout callbacks.
+export function cloneReportDocForRender(value) {
+  if (Array.isArray(value)) return value.map(cloneReportDocForRender);
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, child]) => [key, cloneReportDocForRender(child)]),
+  );
+}
+
 function buildKopLetterhead() {
   const kopRow = {
     columns: [
@@ -299,6 +309,9 @@ export function buildReportDoc({
   return {
     pageSize: 'A4',
     pageOrientation: 'portrait',
+    // PDF viewers can use this title instead of the random blob URL for Save as PDF.
+    info: { title: REPORT_FILENAME(periodeLabel).replace(/\.pdf$/i, '') },
+    displayTitle: true,
     pageMargins: PAGE_MARGINS,
     images: { widuri: logos.widuri, yayasan: logos.yayasan },
     defaultStyle: {
