@@ -67,3 +67,20 @@ Jalankan setelah branch FE siap: server + client hidup, login, buka `/profiling`
    (ii) K-Means COMPLETED tetapi profiling 404 → tombol "Jalankan Profiling"
    (POST → 201); POST kedua → toast 409 (lock R-PROF-13).
 9. Bukti (screenshot/video) disimpan Owner untuk Bab 4 — bukan oleh agent.
+
+## D-0XX — Register R-RIW (Menu Riwayat / Audit Trail)
+- R-RIW-1: Riwayat = audit trail READ-ONLY tiga tab: K-Means, Preprocessing,
+  Profiling; v1 hanya run COMPLETED (run gagal tidak meninggalkan baris).
+- R-RIW-2: Movers (siswa berpindah) ditampilkan PENUH di modal detail
+  (scrollable); DILARANG penggalan "...N siswa lain".
+- R-RIW-3: Baris Durasi per iterasi TIDAK ditampilkan (tidak tersimpan di
+  schema; tidak dapat direkonstruksi pasca-fakta).
+- R-RIW-4: Filter periode per tab: default periode aktif + opsi "Semua
+  Periode"; page size 10 konsisten seluruh tabel.
+- R-RIW-5: Mapping badge: K-Means COMPLETED+converged="Konvergen" (hijau),
+  COMPLETED tanpa konvergen="Tidak Konvergen" (amber); Preprocessing
+  COMPLETED="Selesai"; Profiling COMPLETED="Profil siap".
+- R-RIW-6: DBI TAMPIL di Riwayat (konteks sejarah); larangan DBI (R-LAP-5)
+  hanya berlaku menu Laporan.
+- R-RIW-7: Nol mutasi dari UI Riwayat; reset hanya jalur QA script.
+- R-RIW-8: Data boundary: frame Stitch = layout saja; seluruh nilai dari API.
