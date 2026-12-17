@@ -1,4 +1,4 @@
-import { Activity, Clock, History, User } from 'lucide-react';
+import { FileCheck, Clock, Play, UserPen } from 'lucide-react';
 import Card from '../../../components/ui/Card';
 import { displayTime, formatAngka } from '../../../lib/format';
 import RiwayatStatusBadge from './RiwayatStatusBadge';
@@ -6,10 +6,10 @@ import RiwayatStatusBadge from './RiwayatStatusBadge';
 export default function RiwayatStatCards({ summary }) {
   const hasRuns = summary?.totalRun > 0;
   const cards = [
-    { label: 'TOTAL RUN', icon: History, value: hasRuns ? formatAngka(summary.totalRun) : '--', mono: true },
+    { label: 'TOTAL RUN', icon: Play, value: hasRuns ? formatAngka(summary.totalRun) : '--', mono: true },
     { label: 'RUN TERAKHIR', icon: Clock, value: hasRuns ? displayTime(summary.lastRunAt) : '--', mono: true },
-    { label: 'EKSEKUTOR', icon: User, value: hasRuns ? summary.lastExecutor ?? '--' : '--' },
-    { label: 'STATUS', icon: Activity, value: <RiwayatStatusBadge label={hasRuns ? summary.statusLabel : summary ? 'Belum ada run' : '--'} /> },
+    { label: 'EKSEKUTOR', icon: UserPen, value: hasRuns ? summary.lastExecutor ?? '--' : '--' },
+    { label: 'STATUS', icon: FileCheck, value: <RiwayatStatusBadge label={hasRuns ? summary.statusLabel : summary ? 'Belum ada run' : '--'} /> },
   ];
 
   return (
@@ -22,7 +22,7 @@ export default function RiwayatStatCards({ summary }) {
             </span>
             {label}
           </dt>
-          <dd className={mono ? 'break-words font-mono text-sm font-semibold text-ink' : 'break-words text-sm font-semibold text-ink'}>{value}</dd>
+          <dd className={mono ? ' font-mono text-sm font-semibold text-ink' : ' text-sm font-semibold text-ink'}>{value}</dd>
         </Card>
       ))}
     </dl>
