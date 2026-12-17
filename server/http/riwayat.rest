@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:5000/api
+@periodeGanjilId = 1
+@token = {{login.response.body.data.token}}
+
+### 0. Login (Wajib 200; akun Owner lokal)
+# Isi RIWAYAT_OWNER_USERNAME dan RIWAYAT_OWNER_PASSWORD di environment lokal REST Client.
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "username": "{{$processEnv RIWAYAT_OWNER_USERNAME}}", "password": "{{$processEnv RIWAYAT_OWNER_PASSWORD}}" }
+
+### 1. GET /riwayat/kmeans (Wajib 200; Ganjil: 1 run)
+# @name kmeansList
+# Shape response: { success, data: { summary: { totalRun, lastRunAt, lastExecutor, statusLabel },
+#   data: [{ runId, label, periodeId, periodeLabel, completedAt, adminUsername, totalIterations,
+#     dbiScore, totalStudents, converged, statusLabel }], pagination: { page, pageSize, totalRows, totalPages } } }
+# dbiScore: string HALF_UP 4dp (null bila tidak tersimpan); label dihitung per periode.
+GET {{baseUrl}}/riwayat/kmeans?periodeId={{periodeGanjilId}}&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 2. GET /riwayat/kmeans/:runId (Wajib 200; 9 iterasi, movers penuh)
+# Shape response: { success, data: { run: { runId, label, periodeId, periodeLabel, completedAt,
+#   adminUsername, totalIterations, dbiScore, totalStudents, converged, statusLabel,
+#   sourcePreprocessing: { runId, label, completedAt } },
+#   iterations: [{ number, moves, converged, avgDistance, centroidCount,
+#     movers: [{ nis, nama, fromCluster, toCluster }] }] } }
+# avgDistance: string HALF_UP 4dp, null bila tanpa jarak; fromCluster=null untuk iterasi awal; tanpa durasi.
+GET {{baseUrl}}/riwayat/kmeans/{{kmeansList.response.body.data.data[0].runId}}?periodeId={{periodeGanjilId}}
+Authorization: Bearer {{token}}
+
+### 3. GET /riwayat/preprocessing (Wajib 200; count dari DB)
+# Shape response: { success, data: { summary: { totalRun, lastRunAt, lastExecutor, statusLabel: '4 tahap selesai' },
+#   data: [{ runId, label, periodeLabel, completedAt, adminUsername, imputationMethod, stages: '4/4', statusLabel: 'Selesai' }],
+#   pagination: { page, pageSize, totalRows, totalPages } } }
+# completedAt/lastRunAt nullable sesuai audit tersimpan; tidak merekayasa timestamp.
+GET {{baseUrl}}/riwayat/preprocessing?periodeId={{periodeGanjilId}}&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 4. GET /riwayat/profiling (Wajib 200; profil tersimpan, audit fallback_flag)
+# Shape response: { success, data: { summary: { totalRun, lastRunAt, lastExecutor, statusLabel },
+#   data: [{ runId, label, periodeLabel, completedAt, adminUsername, totalClusters, totalStudents, fallbackCount, statusLabel: 'Profil siap' }],
+#   pagination: { page, pageSize, totalRows, totalPages } } }
+# Profiling tidak menyimpan admin_id; adminUsername/lastExecutor ditelusuri dari run K-Means sumber.
+# SYNC RULE: perubahan URL/shape wajib memperbarui koleksi ini dalam commit yang sama.
+GET {{baseUrl}}/riwayat/profiling?periodeId={{periodeGanjilId}}&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 5. GET detail runId asing (Wajib 404; pesan Bahasa Indonesia)
+# Shape response: { success: false, message: 'Run K-Means tidak ditemukan.' }
+GET {{baseUrl}}/riwayat/kmeans/9007199254740991?periodeId=all
+Authorization: Bearer {{token}}
+
+### 6. GET tanpa token (Wajib 401; proteksi JWT)
+# Shape response: { success: false, message: 'Token tidak valid.' }
+GET {{baseUrl}}/riwayat/kmeans?periodeId=all

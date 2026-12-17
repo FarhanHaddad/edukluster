@@ -254,4 +254,4 @@ async function getIterationCentroids(periodId, iterationNumber) {
   };
 }
 
-module.exports = { executeKmeansRun, getLatestKmeansRun, getIterationCentroids, _internals: { findCompletedRun } };
+module.exports = { executeKmeansRun, getLatestKmeansRun, getIterationCentroids, decimalTo4, _internals: { findCompletedRun } };

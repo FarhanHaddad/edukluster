@@ -1,0 +1,11 @@
+﻿'use strict';
+const { Router } = require('express');
+const { protect } = require('../middleware/auth.middleware');
+const controller = require('../controllers/riwayat.controller');
+const router = Router();
+router.use(protect);
+router.get('/kmeans', controller.listKmeans);
+router.get('/kmeans/:runId', controller.detailKmeans);
+router.get('/preprocessing', controller.listPreprocessing);
+router.get('/profiling', controller.listProfiling);
+module.exports = router;
