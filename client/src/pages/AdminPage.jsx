@@ -31,7 +31,7 @@ export default function AdminPage() {
     <div className="space-y-6">
       <PageHeader
         title="Manajemen Admin"
-        description="Kelola akun admin yang memiliki akses ke sistem (FR-A03)."
+        description="Kelola akun admin yang memiliki akses ke sistem."
         periodChip={activePeriode ? <PeriodChip namaPeriode={activePeriode.namaPeriode} /> : null}
       />
 

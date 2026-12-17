@@ -1,56 +1,9 @@
 import { NavLink } from 'react-router-dom';
-import {
-  LayoutGrid,
-  CalendarDays,
-  Users,
-  SlidersHorizontal,
-  CircleDot,
-  TrendingUp,
-  FileText,
-  History,
-  UserCog,
-} from 'lucide-react';
-import * as Lucide from 'lucide-react';
+import { MENU_GROUPS } from '../../constants/navigation';
 import ProfileMenu from '../ui/ProfileMenu';
 import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/utils';
 import widuri from '../../assets/widuri.png';
-
-// Ikon terkunci (DESIGN.md SHELL LOCK) dengan fallback aman bila nama tidak
-// tersedia di versi lucide terpasang — akses dinamis, BUKAN named import.
-const KmeansIcon = Lucide.ChartScatter ?? CircleDot;
-const AdminIcon = Lucide.UserCog;
-
-// Grup menu terkunci: GENERAL / PROCESSING / OUTPUT / OTHER.
-const MENU_GROUPS = [
-  {
-    label: 'General',
-    items: [
-      { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
-      { to: '/periode', label: 'Periode', icon: CalendarDays },
-      { to: '/siswa', label: 'Data Siswa', icon: Users },
-    ],
-  },
-  {
-    label: 'Processing',
-    items: [
-      { to: '/preprocessing', label: 'Preprocessing', icon: SlidersHorizontal },
-      { to: '/kmeans', label: 'K-Means & Visualisasi', icon: KmeansIcon },
-    ],
-  },
-  {
-    label: 'Output',
-    items: [
-      { to: '/profiling', label: 'Profiling & Rekomendasi', icon: TrendingUp },
-      { to: '/laporan', label: 'Laporan', icon: FileText },
-      { to: '/riwayat', label: 'Riwayat', icon: History },
-    ],
-  },
-  {
-    label: 'Other',
-    items: [{ to: '/admin', label: 'Manajemen Admin', icon: AdminIcon }],
-  },
-];
 
 // Item nav: aktif = bg brand-tint + text brand + semibold, TANPA border (static class).
 function SidebarNavItem({ to, label, icon: Icon, end }) {

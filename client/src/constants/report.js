@@ -25,10 +25,10 @@ export const REPORT_META = {
   expectedClassCount: KELAS_OPTIONS.length,
   classOrder: KELAS_OPTIONS,
   classRowTints: {
-    'XII-1': { fill: '#EEF2FF', border: '#C7D2FE' },
-    'XII-2': { fill: '#ECFDF5', border: '#A7F3D0' },
+    'XII-1': { fill: '#EEF2FF', border: '#99a2ff' },
+    'XII-2': { fill: '#ECFDF5', border: '#bbfad8' },
     'XII-3': { fill: '#FFFBEB', border: '#FDE68A' },
-    'XII-4': { fill: '#FDF2F8', border: '#FBCFE8' },
+    'XII-4': { fill: '#FDF2F8', border: '#f38a95' },
   },
   description:
     'Generate PDF laporan hasil clustering dan rekomendasi jurusan periode aktif (FR-G01).',
