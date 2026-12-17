@@ -5,15 +5,18 @@ import LogoutDialog from "./LogoutDialog";
 import { cn } from "../../lib/utils";
 import widuri from "../../assets/widuri.png";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 // ProfileMenu (SHELL-POLISH #3): SATU komponen, DUA anchor —
 // - avatar topbar (trigger='avatar', panel ke bawah, align right),
 // - kebab footer sidebar (trigger='kebab', panel membuka KE ATAS).
-// Isi: header identitas (widuri 32px + 'satnaing') -> divider -> Pengaturan Akun
+// Isi: header identitas (widuri 32px + nama akun login) -> divider -> Pengaturan Akun
 // (no-op, TODO Sprint berikutnya) -> Logout => BUKA LogoutDialog (BUKAN logout langsung).
 export default function ProfileMenu({ trigger = "avatar", align = "right" }) {
   const [logoutOpen, setLogoutOpen] = useState(false);
   const navigate = useNavigate();
+  const { admin } = useAuth();
+  const displayName = admin?.name?.trim() || admin?.username || "Admin";
   const placement = trigger === "kebab" ? "up" : "down";
 
   return (
@@ -44,7 +47,7 @@ export default function ProfileMenu({ trigger = "avatar", align = "right" }) {
               className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
               <img
                 src={widuri}
-                alt="Avatar satnaing"
+                alt=""
                 className={cn("size-8 rounded-full object-cover")}
               />
             </button>
@@ -56,7 +59,7 @@ export default function ProfileMenu({ trigger = "avatar", align = "right" }) {
               aria-hidden="true"
               className="size-8 shrink-0 rounded-full object-cover"
             />
-            <p className="truncate text-sm font-semibold text-ink">satnaing</p>
+            <p className="truncate text-sm font-semibold text-ink">{displayName}</p>
           </div>,
           <div key="divider" className="my-1 h-px bg-line" role="separator" />,
           <MenuItem

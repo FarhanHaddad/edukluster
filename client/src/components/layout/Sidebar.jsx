@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import * as Lucide from 'lucide-react';
 import ProfileMenu from '../ui/ProfileMenu';
+import { useAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/utils';
 import widuri from '../../assets/widuri.png';
 
@@ -74,6 +75,9 @@ function SidebarNavItem({ to, label, icon: Icon, end }) {
 
 // Sidebar 240px — logo row + grup menu + footer identitas (SHELL & IDENTITY LOCK).
 export default function Sidebar() {
+  const { admin } = useAuth();
+  const displayName = admin?.name?.trim() || admin?.username || 'Admin';
+
   return (
     <aside className="flex w-60 shrink-0 flex-col border-r border-line bg-card">
       {/* Logo row: emblem widuri.png dlm container rounded-lg brand-tint */}
@@ -103,17 +107,17 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Footer identitas admin (FIXED): avatar 32px circle + nama/role + kebab.
+      {/* Footer identitas admin: avatar 32px circle + nama/role + kebab.
           Kebab => ProfileMenu (panel membuka KE ATAS; Logout lewat dialog konfirmasi). */}
       <div className="border-t border-line p-3">
         <div className="flex items-center gap-3 rounded-lg px-1 py-1">
           <img
             src={widuri}
-            alt="Avatar satnaing"
+            alt=""
             className="size-8 shrink-0 rounded-full object-cover"
           />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold leading-5 text-ink">satnaing</p>
+            <p className="truncate text-sm font-semibold leading-5 text-ink">{displayName}</p>
             <p className="truncate text-xs leading-4 text-muted">Admin SMA Widuri</p>
           </div>
           <ProfileMenu trigger="kebab" align="right" />
