@@ -12,12 +12,7 @@ import PreprocessingPage from './pages/PreprocessingPage';
 import KMeansPage from './pages/KMeans/KMeansPage';
 import ProfilingPage from './pages/Profiling/ProfilingPage';
 import LaporanPage from './pages/Laporan/LaporanPage';
-import PlaceholderPage from './components/domain/PlaceholderPage';
-
-// Menu shell yang belum dibangun — semua protected, render PlaceholderPage.
-const PLACEHOLDER_ROUTES = [
-  { path: '/riwayat', title: 'Riwayat' },
-];
+import RiwayatPage from './pages/Riwayat/RiwayatPage';
 
 export default function App() {
   return (
@@ -39,9 +34,7 @@ export default function App() {
               <Route path="/kmeans" element={<KMeansPage />} />
               <Route path="/profiling" element={<ProfilingPage />} />
               <Route path="/laporan" element={<LaporanPage />} />
-              {PLACEHOLDER_ROUTES.map(({ path, title }) => (
-                <Route key={path} path={path} element={<PlaceholderPage title={title} />} />
-              ))}
+              <Route path="/riwayat" element={<RiwayatPage />} />
             </Route>
           </Route>
 

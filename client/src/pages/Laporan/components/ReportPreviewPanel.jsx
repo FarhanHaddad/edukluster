@@ -30,7 +30,7 @@ export default function ReportPreviewPanel({
             </div>
           </div>
         ) : isGenerating || !previewUrl ? (
-          <div className="flex h-[680px] flex-col items-center justify-center gap-2 rounded-lg border border-line bg-page text-sm text-muted">
+          <div className="flex h-170 flex-col items-center justify-center gap-2 rounded-lg border border-line bg-page text-sm text-muted">
             <Loader2 size={20} className="animate-spin text-brand" aria-hidden="true" />
             <span>Menyiapkan pratinjau PDF...</span>
           </div>
@@ -39,7 +39,7 @@ export default function ReportPreviewPanel({
             ref={iframeRef}
             src={previewUrl}
             title="Pratinjau Laporan PDF"
-            className="h-[680px] w-full rounded-lg border border-line bg-page"
+            className="h-170 w-full rounded-lg border border-line bg-page"
           />
         )}
       </Card>
