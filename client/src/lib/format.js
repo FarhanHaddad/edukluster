@@ -40,3 +40,9 @@ export function formatWaktu(iso) {
   if (Number.isNaN(d.getTime())) return '-';
   return `${TANGGAL_FMT.format(d)}, ${JAM_FMT.format(d)}`;
 }
+
+// Audit trail: jangan mengarang waktu jika run tidak memiliki timestamp.
+export function displayTime(completedAt, startedAt, createdAt) {
+  const value = formatWaktu(completedAt ?? startedAt ?? createdAt);
+  return value === '-' ? '--' : value;
+}
