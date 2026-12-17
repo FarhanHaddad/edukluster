@@ -8,7 +8,7 @@
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "username": "{{$processEnv RIWAYAT_OWNER_USERNAME}}", "password": "{{$processEnv RIWAYAT_OWNER_PASSWORD}}" }
+{ "username": "satnaing", "password": "widuri2026" }
 
 ### 1. GET /riwayat/kmeans (Wajib 200; Ganjil: 1 run)
 # @name kmeansList
