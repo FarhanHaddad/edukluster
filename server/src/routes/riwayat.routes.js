@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const { Router } = require('express');
 const { protect } = require('../middleware/auth.middleware');
 const controller = require('../controllers/riwayat.controller');

@@ -87,7 +87,8 @@ async function detailKmeans(runId, query) {
     const current = new Map();
     const movers = [];
     for (const a of byIteration.get(String(i.id)) || []) {
-      const sid = String(a.siswa_periode_id), cluster = Number(a.cluster_code);
+      const sid = String(a.siswa_periode_id);
+      const cluster = a.cluster_code === null ? null : Number(a.cluster_code);
       current.set(sid, cluster);
       if (previous === null || previous.get(sid) !== cluster) movers.push({
         nis: a.siswa_periode.siswa.nis, nama: a.siswa_periode.siswa.nama,
@@ -124,13 +125,15 @@ async function listProfiling(query) {
   const select = { id: true, completed_at: true, kmeans_run: { select: { admins: { select: { username: true } }, preprocessing_run: { select: { periode_id: true, periode: { select: { namaPeriode: true } } } } } },
     _count: { select: { profiling_cluster_profile: true, profiling_recommendation: true } },
     profiling_cluster_profile: { select: { audit: true } } };
-  const [total, latest, rows] = await Promise.all([
-    prisma.profiling_run.count({ where }), prisma.profiling_run.findFirst({ where, orderBy: desc, select }),
+  const [total, latest, rows, names] = await Promise.all([
+    prisma.profiling_run.count({ where }),
+    prisma.profiling_run.findFirst({ where, orderBy: desc, select: {
+      completed_at: true, kmeans_run: { select: { admins: { select: { username: true } } } },
+    } }),
     prisma.profiling_run.findMany({ where, orderBy: desc, skip: (query.page - 1) * query.pageSize, take: query.pageSize, select }),
+    labels('profiling_run', where, (r) => r.kmeans_run.preprocessing_run.periode_id,
+      { id: true, kmeans_run: { select: { preprocessing_run: { select: { periode_id: true } } } } }),
   ]);
-  const all = await prisma.profiling_run.findMany({ where, orderBy: asc, select: { id: true, kmeans_run: { select: { preprocessing_run: { select: { periode_id: true } } } } } });
-  const counts = new Map();
-  const names = new Map(all.map((r) => { const p = String(r.kmeans_run.preprocessing_run.periode_id); const n = (counts.get(p) || 0) + 1; counts.set(p, n); return [String(r.id), `#${n}`]; }));
   const map = (r) => { const p = r.kmeans_run.preprocessing_run; return { runId: Number(r.id), label: names.get(String(r.id)), periodeLabel: p.periode.namaPeriode, completedAt: r.completed_at,
     adminUsername: r.kmeans_run.admins.username, totalClusters: r._count.profiling_cluster_profile, totalStudents: r._count.profiling_recommendation,
     fallbackCount: r.profiling_cluster_profile.filter((x) => Boolean(x.audit?.fallback_flag)).length, statusLabel: 'Profil siap' }; };
