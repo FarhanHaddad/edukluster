@@ -1,0 +1,23 @@
+# Credentials and private configuration
+.env
+.env.*
+*.pem
+*.key
+token github.txt
+# Dependencies, generated data, and tooling
+node_modules/
+.git/
+.venv-graphify/
+graphify-review/
+graphify-out/
+.agents/
+dist/
+build/
+coverage/
+
+# Database exports and private request fixtures
+server/DB/
+server/http/
+*.sql
+*.sqlite
+*.db

@@ -5,7 +5,10 @@ const { decimalTo4 } = require('./kmeans/kmeans.service');
 const { resolvePeriode } = require('./preprocessing.service')._internals;
 const asc = [{ completed_at: 'asc' }, { id: 'asc' }];
 const desc = [{ completed_at: 'desc' }, { id: 'desc' }];
-const sourceSelect = { id: true, periode_id: true, completed_at: true,
+const preprocessingWhere = { status: 'COMPLETED', reduced_at: { not: null }, reduced_invalidated_at: null, transformed_invalidated_at: null };
+const preprocessingAsc = [{ reduced_at: 'asc' }, { id: 'asc' }];
+const preprocessingDesc = [{ reduced_at: 'desc' }, { id: 'desc' }];
+const sourceSelect = { id: true, periode_id: true, reduced_at: true,
   periode: { select: { namaPeriode: true } } };
 const metaSelect = { id: true, completed_at: true, total_iteration: true,
   dbi_score: true, converged: true, admins: { select: { username: true } },
@@ -19,8 +22,8 @@ function pageInfo(query, totalRows) {
     totalPages: Math.ceil(totalRows / query.pageSize) };
 }
 // One batched numbering query, never one query per row. Labels survive pagination.
-async function labels(model, where, periodOf, select) {
-  const rows = await prisma[model].findMany({ where, orderBy: asc, select });
+async function labels(model, where, periodOf, select, orderBy = model === 'preprocessing_run' ? preprocessingAsc : asc) {
+  const rows = await prisma[model].findMany({ where, orderBy, select });
   const counts = new Map();
   return new Map(rows.map((r) => {
     const period = String(periodOf(r));
@@ -63,7 +66,7 @@ async function detailKmeans(runId, query) {
   const [names, sources, iterations, averages, assignments] = await Promise.all([
     labels('kmeans_run', { status: 'COMPLETED', preprocessing_run: period },
       (r) => r.preprocessing_run.periode_id, { id: true, preprocessing_run: { select: { periode_id: true } } }),
-    labels('preprocessing_run', { status: 'COMPLETED', ...period }, (r) => r.periode_id,
+    labels('preprocessing_run', { ...preprocessingWhere, ...period }, (r) => r.periode_id,
       { id: true, periode_id: true }),
     prisma.kmeans_iteration.findMany({ where: { kmeans_run_id: run.id },
       orderBy: [{ iteration_number: 'asc' }, { id: 'asc' }],
@@ -100,23 +103,23 @@ async function detailKmeans(runId, query) {
   });
   return { run: { ...kmeansMeta(run, names.get(String(run.id))), sourcePreprocessing: {
     runId: Number(run.preprocessing_run.id), label: sources.get(String(run.preprocessing_run.id)),
-    completedAt: run.preprocessing_run.completed_at } }, iterations: result };
+    completedAt: run.preprocessing_run.reduced_at } }, iterations: result };
 }
 
 async function listPreprocessing(query) {
   const filter = await periodFilter(query);
-  const where = { status: 'COMPLETED', ...filter };
-  const select = { id: true, periode_id: true, completed_at: true, imputation_method: true,
+  const where = { ...preprocessingWhere, ...filter };
+  const select = { id: true, periode_id: true, reduced_at: true, imputation_method: true,
     periode: { select: { namaPeriode: true } }, admins: { select: { username: true } } };
   const [total, latest, rows, names] = await Promise.all([
     prisma.preprocessing_run.count({ where }),
-    prisma.preprocessing_run.findFirst({ where, orderBy: desc, select }),
-    prisma.preprocessing_run.findMany({ where, orderBy: desc, skip: (query.page - 1) * query.pageSize, take: query.pageSize, select }),
+    prisma.preprocessing_run.findFirst({ where, orderBy: preprocessingDesc, select }),
+    prisma.preprocessing_run.findMany({ where, orderBy: preprocessingDesc, skip: (query.page - 1) * query.pageSize, take: query.pageSize, select }),
     labels('preprocessing_run', where, (r) => r.periode_id, { id: true, periode_id: true }),
   ]);
-  return { summary: summary(total, latest, '4 tahap selesai'),
+  return { summary: summary(total, latest ? { ...latest, completed_at: latest.reduced_at } : null, latest ? '4 tahap selesai' : null),
     data: rows.map((r) => ({ runId: Number(r.id), label: names.get(String(r.id)),
-      periodeLabel: r.periode.namaPeriode, completedAt: r.completed_at, adminUsername: r.admins.username,
+      periodeLabel: r.periode.namaPeriode, completedAt: r.reduced_at, adminUsername: r.admins.username,
       imputationMethod: r.imputation_method, stages: '4/4', statusLabel: 'Selesai' })), pagination: pageInfo(query, total) };
 }
 async function listProfiling(query) {

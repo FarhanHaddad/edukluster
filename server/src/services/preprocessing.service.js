@@ -151,7 +151,7 @@ async function ensureActiveRun(periodeIdBigInt, adminId, adminUsername) {
       admin_id: BigInt(adminId),
       imputation_method: 'median', // default run baru; diubah via config cleaning di tiket berikutnya
       status: RUN_STATUS.ACTIVE,
-      started_at: new Date(),
+      started_at: null,
     },
   }).catch(async (err) => {
     // Race dua POST bersamaan: pakai run ACTIVE yang menang, bukan 500.
@@ -399,14 +399,13 @@ async function runIntegration(adminInfo, query) {
           admin_id: BigInt(adminInfo.id),
           imputation_method: latestRun.imputation_method || 'median',
           status: RUN_STATUS.ACTIVE,
-          started_at: new Date(),
+          started_at: null,
         },
       });
       await tx.preprocessing_run.update({
         where: { id: latestRun.id },
         data: {
           status: RUN_STATUS.SUPERSEDED,
-          completed_at: new Date(),
           cleaned_at: null,
           cleaned_duration_ms: null,
           transformed_at: null,
@@ -485,6 +484,9 @@ async function runIntegration(adminInfo, query) {
     await tx.preprocessing_run.update({
       where: { id: target.id },
       data: {
+        started_at: finishedAt,
+        completed_at: null,
+        status: RUN_STATUS.ACTIVE,
         integrated_at: finishedAt,
         integrated_duration_ms: Math.max(0, finishedAt.getTime() - startedWall),
       },
@@ -751,6 +753,7 @@ async function runCleaning(body, adminInfo, query) {
         where: { id: targetRunId },
         data: {
           status: RUN_STATUS.ACTIVE,
+          completed_at: null,
           cleaned_at: finishedAt,
           cleaned_duration_ms: Math.max(0, finishedAt.getTime() - startedWall),
           imputation_method: method,
@@ -831,7 +834,7 @@ async function invalidateDownstreamIfTransformed(tx, runIdBigInt, now) {
   await tx.reduced_data.deleteMany({ where: { preprocessing_run_id: runIdBigInt } });
   await tx.preprocessing_run.update({
     where: { id: runIdBigInt },
-    data: { transformed_invalidated_at: now, reduced_invalidated_at: now },
+    data: { status: RUN_STATUS.ACTIVE, completed_at: null, transformed_invalidated_at: now, reduced_invalidated_at: now },
   });
   return true;
 }
@@ -1167,6 +1170,7 @@ async function runTransform(adminInfo, query) {
       where: { id: targetRunId },
       data: {
         status: RUN_STATUS.ACTIVE,
+        completed_at: null,
         transformed_at: finishedAt,
         transformed_duration_ms: Math.max(0, finishedAt.getTime() - startedWall),
         transformed_invalidated_at: null,
@@ -1204,7 +1208,6 @@ async function runReduction(adminInfo, query) {
   }
 
   const targetRunId = activeRun.id;
-  const finishedAt = new Date();
 
   await prisma.$transaction(async (tx) => {
     // Proyeksi 25 kolom + FK siswa_periode_id (select eksplisit = jaminan tidak ada kolom identitas).
@@ -1226,12 +1229,15 @@ async function runReduction(adminInfo, query) {
       });
     }
 
+    const finishedAt = new Date();
+
     // Audit stage reduksi + clear penanda invalidasi milik sendiri.
     // Status run COMPLETED: seluruh tahap pipeline (integrasi..reduksi) sudah menghasilkan data
     // pada run ini dan flag invalidasi hilir bersih (tidak ada stage yang menunggu ulang).
     await tx.preprocessing_run.update({
       where: { id: targetRunId },
       data: {
+        completed_at: finishedAt,
         reduced_at: finishedAt,
         reduced_duration_ms: Math.max(0, finishedAt.getTime() - startedWall),
         reduced_invalidated_at: null,

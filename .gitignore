@@ -148,3 +148,10 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Graphify local environment and generated output
+.venv-graphify/
+graphify-out/
+graphify-review/
+.agents/
+graphify.cmd
