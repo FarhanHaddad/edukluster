@@ -37,23 +37,35 @@ export default function ImputationForm({
       </InfoBanner>
 
       {/* Radio Group Global */}
-      <div className="space-y-3">
+      <div
+        role="group"
+        aria-labelledby="imputation-method-label"
+        className={`space-y-3 rounded-lg border p-5 ${
+          errors.imputationMethod
+            ? 'border-danger bg-danger-tint/30'
+            : 'border-warning/40 bg-warning-tint/30'
+        }`}
+      >
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+          <span id="imputation-method-label" className="text-xs font-semibold uppercase tracking-wider text-ink">
             METODE IMPUTASI
           </span>
           <p className="mt-0.5 text-xs text-muted">
-            Berlaku global untuk semua kolom nilai mata pelajaran yang kosong.
+            Pastikan metode imputasi sudah sesuai sebelum menjalankan cleaning. Berlaku global untuk semua nilai mata pelajaran yang kosong.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {IMPUTATION_OPTIONS.map((opt) => {
             const isChecked = selectedMethod === opt.value;
             return (
               <label
                 key={opt.value}
-                className="flex cursor-pointer items-center gap-2.5 select-none"
+                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-4 py-3 select-none transition-colors focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-card ${
+                  isChecked
+                    ? 'border-brand bg-brand-tint/20'
+                    : 'border-line bg-card hover:border-brand/50'
+                }`}
               >
                 <input
                   type="radio"
@@ -73,6 +85,9 @@ export default function ImputationForm({
                 }`}>
                   {opt.label}
                 </span>
+                {isChecked && (
+                  <span className="ml-auto text-xs font-semibold text-brand">Terpilih</span>
+                )}
               </label>
             );
           })}
