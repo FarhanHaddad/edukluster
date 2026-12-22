@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
-    "qa:profiling:reset": "node qa/profiling/reset_profiling.js"
+    "qa:profiling:reset": "node qa/profiling/reset_profiling.js",
+    "qa:preprocessing:reset": "node qa/preprocessing/reset_pipeline.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
